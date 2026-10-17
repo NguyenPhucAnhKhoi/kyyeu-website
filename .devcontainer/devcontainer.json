@@ -1,8 +1,15 @@
 {
-  "name": "Hugo Team",
+  "name": "Hargo",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/hugo:1": {}
+    "ghcr.io/devcontainers/features/hugo:1": {
+      "version": "0.163.3",
+      "extended": true
+    },
+    "ghcr.io/devcontainers/features/node:2.1.1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/go:1": {}
   },
   "forwardPorts": [1313]
 }
