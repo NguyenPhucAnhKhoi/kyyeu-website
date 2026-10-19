@@ -1,47 +1,53 @@
 
 ############################## navigation ##############################
+
 [[main]]
-name = "Products"
-url = "products/"
+name = "Dịch vụ"
+url = "services/"
 weight = 1
 
 [[main]]
-name = "Blog"
-url = "blog/"
+name = "Chủ đề"
+url = "concept/"
 weight = 2
 
 [[main]]
-name = "FAQ"
-url = "faq/"
+name = "Tư vấn"
+url = "advise/"
 weight = 3
 
 [[main]]
-name = "Contact"
+name = "Liên hệ"
 url = "contact/"
 weight = 4
+
+[[main]]
+name = "Thanh Toán"
+url = "payment/"
+weight = 5
 
 ############# footer menu #############
 [[footer]]
-name = "Products"
-url = "products/"
+name = "Dịch vụ"
+url = "services/"
 weight = 1
 
 [[footer]]
-name = "Blog"
-url = "blog/"
+name = "Chủ đề"
+url = "concept/"
 weight = 2
 
 [[footer]]
-name = "FAQ"
-url = "faq/"
+name = "Tư vấn"
+url = "advise/"
 weight = 3
 
 [[footer]]
-name = "Terms & Conditions"
-url = "terms-conditions/"
+name = "Liên hệ"
+url = "contact/"
 weight = 4
 
 [[footer]]
-name = "Contact"
-url = "contact/"
+name = "Thanh toán"
+url = "payment/"
 weight = 5
