@@ -1,66 +1,45 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}">
 <div class="us-home">
   <div class="us-dark">
-    <header class="us-header us-container">
-      <a class="us-brand" href="{{ site.Home.RelPermalink }}" aria-label="US — Trang chủ"><span>US<span class="us-brand-dot">.</span></span><small>YEARBOOK<br>PHOTOGRAPHY</small></a>
-      <button class="us-menu-toggle" type="button" aria-label="Mở menu" aria-controls="us-menu" aria-expanded="false">☰</button>
-      <nav class="us-menu" id="us-menu" aria-label="Điều hướng chính">
-        <a href="{{ site.Home.RelPermalink }}" aria-current="page">Trang chủ</a>
-        {{ range site.Menus.main }}
-        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
-        {{ end }}
-      </nav>
-    </header>
+    {{ partial "us/header.html" . }}
     <main id="us-main">
       <section class="us-hero us-container" aria-labelledby="us-title">
         <div class="us-hero-copy">
-          <p class="us-eyebrow"><span></span> THANH XUÂN CỦA CHÚNG MÌNH</p>
-          <h1 id="us-title">Một thời bên nhau.<br>Một đời <span>nhớ mãi.</span></h1>
-          <p class="us-lead">Cùng US kể câu chuyện thanh xuân của lớp bạn bằng những bộ ảnh kỷ yếu đầy cảm xúc. Tự nhiên, khác biệt và mang dấu ấn của chúng mình.</p>
-          <div class="us-actions"><a class="us-button" href="{{ "contact/" | relURL }}">Lên ý tưởng cùng US <span aria-hidden="true">↗</span></a><a class="us-button us-button-red" href="#us-collection">Khám phá bộ ảnh <span aria-hidden="true">→</span></a></div>
-          <div class="us-hero-note"><span class="us-note-star" aria-hidden="true">✳</span><span>Không chỉ là một bộ ảnh.<br><strong>Là câu chuyện của cả lớp.</strong></span></div>
+          <p class="us-eyebrow"><span></span> A CHAPTER CALLED US</p>
+          <h1 id="us-title">Một thời<br>là <span>chúng ta.</span></h1>
+          <p class="us-lead">Một studio sáng tạo dành cho sinh viên đại học. Cùng US lưu giữ những năm tháng bên nhau qua ảnh, phim, yearbook và những ký ức mang dấu ấn của riêng chúng mình.</p>
+          <div class="us-actions"><a class="us-button" href="{{ "advise/" | relURL }}">Lên ý tưởng cùng US <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></a><a class="us-button us-button-red" href="{{ "concept/" | relURL }}">Khám phá bộ ảnh <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a></div>
+          <div class="us-hero-note"><span class="us-note-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><span>Không chỉ là một bộ ảnh.<br><strong>Là câu chuyện của cả lớp.</strong></span></div>
         </div>
         <div class="us-art" aria-label="Bộ ảnh kỷ yếu thanh xuân">
-          <span class="us-orbit" aria-hidden="true"></span><span class="us-art-star" aria-hidden="true">✳</span>
+          <span class="us-orbit" aria-hidden="true"></span><span class="us-art-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span>
           <figure class="us-photo us-photo-back"><img src="{{ "images/home/schooldays.jpg" | relURL }}" alt="Những khoảnh khắc bên bạn bè trong bộ ảnh kỷ yếu" width="720" height="480"><figcaption>OUR YOUTH / OUR STORY</figcaption></figure>
-          <figure class="us-photo us-photo-front"><img src="{{ "images/home/yearbook.jpg" | relURL }}" alt="Tập thể lớp cùng nhau lưu giữ những năm tháng học trò" width="900" height="608" fetchpriority="high"><figcaption>Thanh xuân này, có chúng mình. <span>US.</span></figcaption></figure>
-          <div class="us-photo-label"><span aria-hidden="true">✦</span> Made of memories</div>
-          <div class="us-art-sticker">Dear youth,<br><strong>thank you.</strong><span aria-hidden="true">↗</span></div>
+          <figure class="us-photo us-photo-front"><img src="{{ "images/home/yearbook.jpg" | relURL }}" alt="Tập thể lớp cùng nhau lưu giữ những năm tháng bên nhau" width="900" height="608" fetchpriority="high"><figcaption>Thanh xuân này, có chúng mình. <span>US.</span></figcaption></figure>
+          <div class="us-photo-label"><span aria-hidden="true">{{ partial "us/symbol.html" "sparkle" }}</span> Made of memories</div>
+          <div class="us-art-sticker">Dear youth,<br><strong>thank you.</strong><span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></div>
         </div>
       </section>
     </main>
-    <div class="us-ticker" aria-label="Phong cách của US"><div><span>KỶ YẾU CÙNG US</span><b aria-hidden="true">✳</b><span>YOUR CLASS. YOUR STORY.</span><b aria-hidden="true">✳</b><span>LƯU GIỮ THANH XUÂN</span><b aria-hidden="true">✳</b><span>MADE OF MEMORIES</span></div></div>
+    <div class="us-ticker" aria-label="Phong cách của US"><div><span>KỶ YẾU CÙNG US</span><b aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</b><span>YOUR CLASS. YOUR STORY.</span><b aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</b><span>LƯU GIỮ THANH XUÂN</span><b aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</b><span>MADE OF MEMORIES</span></div></div>
   </div>
   <section class="us-about us-container us-section" id="us-about" aria-labelledby="us-about-title">
-    <div><p class="us-eyebrow">HELLO, WE ARE US</p><h2 id="us-about-title">Mỗi lớp một cá tính.<br>Mỗi bộ ảnh một <span>câu chuyện.</span></h2><p>Những giờ ra chơi, tiếng cười cuối lớp, những người bạn ngồi cạnh… Có những điều thật bình thường hôm nay, lại trở thành kỷ niệm quý giá ngày mai.</p><p>US cùng bạn biến những điều ấy thành một bộ ảnh. Từ ý tưởng, trang phục đến từng khung hình, chúng mình cùng tạo nên một dấu ấn riêng cho cả lớp.</p><a class="us-button" href="{{ "contact/" | relURL }}">Kể US nghe ý tưởng của bạn <span aria-hidden="true">↗</span></a></div>
+    <div><p class="us-eyebrow">HELLO, WE ARE US</p><h2 id="us-about-title">Không chỉ là ảnh.<br>Là một thời <span>có nhau.</span></h2><p>Những buổi học nhóm, lần chạy deadline, đồ án tốt nghiệp và người bạn cùng ngồi ở giảng đường… Bốn năm đại học được tạo nên từ những điều bình thường mà sau này ta muốn giữ lại.</p><p>Rồi mỗi người sẽ đi về một hướng. US kể lại câu chuyện chung bằng hình ảnh, âm thanh và những vật phẩm có thể lưu giữ — để mai này vẫn nhớ một thời là chúng ta.</p><a class="us-button" href="{{ "about/" | relURL }}">Khám phá câu chuyện US <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></a></div>
     <div class="us-values">
-      <article><span class="us-value-icon" aria-hidden="true">◷</span><div><h3>Chuẩn bị chu đáo</h3><p>Cùng lên lịch trình và chuẩn bị trước buổi chụp để lớp mình tận hưởng từng khoảnh khắc.</p></div></article>
-      <article><span class="us-value-icon" aria-hidden="true">✧</span><div><h3>Concept mang chất riêng</h3><p>Từ trong trẻo, hoài niệm đến cá tính. Ý tưởng bắt đầu từ chính câu chuyện của bạn.</p></div></article>
-      <article><span class="us-value-icon" aria-hidden="true">◎</span><div><h3>Cảm xúc thật, ảnh thật đẹp</h3><p>Thoải mái là chính mình, phần ghi lại những nụ cười tự nhiên cứ để US lo.</p></div></article>
-      <article><span class="us-value-icon" aria-hidden="true">♡</span><div><h3>Đồng hành cùng cả lớp</h3><p>Lắng nghe mong muốn và tư vấn rõ ràng để cùng chọn trải nghiệm phù hợp.</p></div></article>
+      <article><span class="us-value-icon" aria-hidden="true">{{ partial "us/symbol.html" "clock" }}</span><div><h3>Our People — Con người</h3><p>Mỗi cá tính và ngành học đều góp một phần vào câu chuyện của tập thể.</p></div></article>
+      <article><span class="us-value-icon" aria-hidden="true">{{ partial "us/symbol.html" "sparkle-outline" }}</span><div><h3>Our Places — Chốn quen</h3><p>Giảng đường, thư viện, phòng lab: nơi những năm tháng đại học đã diễn ra.</p></div></article>
+      <article><span class="us-value-icon" aria-hidden="true">{{ partial "us/symbol.html" "target" }}</span><div><h3>Our Memories — Ký ức</h3><p>Biến ảnh, lời kể và những kỷ niệm nhỏ thành một bộ sưu tập của chúng mình.</p></div></article>
+      <article><span class="us-value-icon" aria-hidden="true">{{ partial "us/symbol.html" "heart" }}</span><div><h3>Đồng hành cùng cả lớp</h3><p>Lắng nghe mong muốn và tư vấn rõ ràng để cùng chọn trải nghiệm phù hợp.</p></div></article>
     </div>
   </section>
-  <section class="us-service-section" id="us-services"><div class="us-container us-section"><p class="us-eyebrow">LET'S MAKE IT MEMORABLE</p><div class="us-section-heading"><h2>Một hành trình.<br>Thật nhiều kỷ niệm.</h2><p>Bạn mang theo những người bạn.<br>US cùng bạn chuẩn bị phần còn lại.</p></div><div class="us-services">
-    <article><span>01 / PHOTOGRAPHY</span><h3>Chụp ảnh kỷ yếu</h3><p>Lưu giữ những gương mặt thân quen và cảm xúc tự nhiên qua từng khung hình.</p><a href="{{ "contact/" | relURL }}">Tìm hiểu cùng US ↗</a></article>
-    <article><span>02 / CREATIVE CONCEPT</span><h3>Ý tưởng & phong cách</h3><p>Cùng chọn concept, trang phục và địa điểm để bộ ảnh mang đúng tinh thần của lớp.</p><a href="{{ "contact/" | relURL }}">Chia sẻ ý tưởng ↗</a></article>
-    <article><span>03 / CLASS STORY</span><h3>Câu chuyện thanh xuân</h3><p>Kết nối những khoảnh khắc nhỏ thành một câu chuyện để nhiều năm sau vẫn muốn xem lại.</p><a href="#us-collection">Xem cảm hứng ↗</a></article>
-  </div></div></section>
-  <section class="us-container us-section" id="us-collection"><p class="us-eyebrow">A LITTLE OF OUR YOUTH</p><div class="us-section-heading"><h2>Thanh xuân qua<br>từng khung hình.</h2><a class="us-text-link" href="{{ "contact/" | relURL }}">Tạo bộ ảnh của lớp mình ↗</a></div><div class="us-gallery">
-    <figure><img src="{{ "images/home/yearbook.jpg" | relURL }}" alt="Bộ ảnh tập thể trong những năm tháng thanh xuân" width="900" height="608" loading="lazy"><figcaption><h3>Những ngày bên nhau</h3><span>YEARBOOK / SCHOOL DAYS</span></figcaption></figure>
+  <section class="us-service-section" id="us-services"><div class="us-container us-section"><p class="us-eyebrow">US MEMORY COLLECTION</p><div class="us-section-heading"><h2>Một hành trình.<br>Thật nhiều kỷ niệm.</h2><p>Bạn mang theo những người bạn.<br>US cùng bạn chuẩn bị phần còn lại.</p></div><div class="us-services">
+    <article><span>01 / PHOTOGRAPHY</span><h3>US Storytelling</h3><p>Ảnh và phim ngắn lưu lại cách chúng mình đã sống, đã cười và đã trưởng thành.</p><a href="{{ "services/" | relURL }}">Tìm hiểu cùng US {{ partial "us/arrow.html" "up-right" }}</a></article>
+    <article><span>02 / CREATIVE CONCEPT</span><h3>US Classbook</h3><p>Một cuốn kỷ yếu như tạp chí riêng của lớp, từ chân dung đến đồ án và lời lưu bút.</p><a href="{{ "services/" | relURL }}#classbook">Xem US Classbook {{ partial "us/arrow.html" "up-right" }}</a></article>
+    <article><span>03 / CLASS STORY</span><h3>US Memory Box</h3><p>Ảnh mini, lá thư và những vật phẩm nhỏ để cất giữ một thời có nhau.</p><a href="{{ "services/" | relURL }}#memory-box">Xem US Memory Box {{ partial "us/arrow.html" "up-right" }}</a></article>
+  </div><p class="us-service-more"><a class="us-text-link" href="{{ "services/" | relURL }}">Khám phá đủ 8 cách lưu giữ ký ức →</a></p></div></section>
+  <section class="us-container us-section" id="us-collection"><p class="us-eyebrow">US ARCHIVE</p><div class="us-section-heading"><h2>Thanh xuân qua<br>từng khung hình.</h2><a class="us-text-link" href="{{ "advise/" | relURL }}">Tạo bộ ảnh của lớp mình {{ partial "us/arrow.html" "up-right" }}</a></div><div class="us-gallery">
+    <figure><img src="{{ "images/home/yearbook.jpg" | relURL }}" alt="Bộ ảnh tập thể trong những năm tháng thanh xuân" width="900" height="608" loading="lazy"><figcaption><h3>Những ngày bên nhau</h3><span>YEARBOOK / UNIVERSITY STORIES</span></figcaption></figure>
     <figure><img src="{{ "images/home/schooldays.jpg" | relURL }}" alt="Bạn bè cùng nhau trong bộ ảnh kỷ yếu" width="720" height="480" loading="lazy"><figcaption><h3>Chúng mình năm ấy</h3><span>FRIENDSHIP / MEMORIES</span></figcaption></figure>
   </div></section>
-  <section class="us-final-cta"><div class="us-container"><p class="us-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Sẵn sàng lưu giữ<br><span>thanh xuân của bạn?</span></h2><a class="us-button" href="{{ "contact/" | relURL }}">Cùng US bắt đầu nhé <span aria-hidden="true">↗</span></a><span class="us-cta-star" aria-hidden="true">✳</span></div></section>
+  <section class="us-final-cta"><div class="us-container"><p class="us-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Sẵn sàng lưu giữ<br><span>thanh xuân của bạn?</span></h2><a class="us-button" href="{{ "advise/" | relURL }}">Cùng US bắt đầu nhé <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></a><span class="us-cta-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span></div></section>
 </div>
-<script>
-(function () {
-  var button = document.querySelector('.us-menu-toggle');
-  var menu = document.getElementById('us-menu');
-  if (!button || !menu) return;
-  function closeMenu() { menu.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); }
-  button.addEventListener('click', function () { var open = menu.classList.toggle('is-open'); button.setAttribute('aria-expanded', String(open)); });
-  menu.addEventListener('click', function (event) { if (event.target.closest('a')) closeMenu(); });
-  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && menu.classList.contains('is-open')) { closeMenu(); button.focus(); } });
-})();
-</script>
 {{ end }}

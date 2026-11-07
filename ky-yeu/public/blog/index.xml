@@ -1,31 +1,36 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Blog on Hargo | Hugo Ecommerce Site</title>
+		<title>US Journal on US Studio — Một thời là chúng ta.</title>
 		<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/</link>
-		<description>Recent content in Blog on Hargo | Hugo Ecommerce Site</description>
+		<description>Recent content in US Journal on US Studio — Một thời là chúng ta.</description>
 		<generator>Hugo</generator>
 		<language>vi</language>
 		
 		
 		
 		
-			<lastBuildDate>Thu, 17 Oct 2019 05:22:16 +0000</lastBuildDate>
-		
 			<atom:link href="https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Human Gut Microbes Could Make Processed Foods Healthier</title>
-				<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-2/</link>
-				<pubDate>Thu, 17 Oct 2019 11:22:16 +0600</pubDate>
-				<guid>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-2/</guid>
-				<description>&lt;p&gt;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore&lt;/p&gt;</description>
+				<title>5 điều nên chuẩn bị trước buổi chụp kỷ yếu</title>
+				<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-1/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-1/</guid>
+				<description>&lt;h2 id=&#34;1-chọn-điều-muốn-nhớ&#34;&gt;1. Chọn điều muốn nhớ&lt;/h2&gt;&#xA;&lt;p&gt;Một lần bảo vệ đồ án, góc thư viện hay quán quen sau giờ học? Chọn vài kỷ niệm chung làm điểm bắt đầu, thay vì chỉ chọn màu ảnh.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Lower Back Pain? Self-Administered Acupressure Could Help</title>
-				<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-1/</link>
-				<pubDate>Thu, 17 Oct 2019 05:22:16 +0000</pubDate>
-				<guid>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-1/</guid>
-				<description>&lt;p&gt;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore&lt;/p&gt;</description>
+				<title>Chọn concept từ chính ngành học của bạn</title>
+				<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-3/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-3/</guid>
+				<description>&lt;h2 id=&#34;không-gian-đã-cùng-bạn-trưởng-thành&#34;&gt;Không gian đã cùng bạn trưởng thành&lt;/h2&gt;&#xA;&lt;p&gt;Phòng lab, xưởng thiết kế, thư viện hay sân tập đều có thể là bối cảnh khi được phép chụp. Chọn nơi có ý nghĩa thay vì cố đưa thật nhiều địa điểm vào lịch.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Yearbook của lớp nên kể những gì?</title>
+				<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-2/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/blog/post-2/</guid>
+				<description>&lt;h2 id=&#34;bắt-đầu-từ-những-con-người&#34;&gt;Bắt đầu từ những con người&lt;/h2&gt;&#xA;&lt;p&gt;Để mỗi thành viên tự chọn một bức ảnh, một câu nói và một điều muốn gửi lại. Thống nhất độ dài để mọi người có không gian như nhau.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

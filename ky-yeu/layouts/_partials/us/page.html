@@ -1,0 +1,13 @@
+<div class="us-home us-subpage">
+  <div class="us-dark">
+    {{ partial "us/header.html" . }}
+    <section class="us-page-hero us-container" aria-labelledby="us-page-title">
+      <div><p class="us-breadcrumb"><a href="{{ site.Home.RelPermalink }}">Trang chủ</a><span>/</span>{{ .Title }}</p><p class="us-eyebrow">{{ .Params.eyebrow }}</p><h1 id="us-page-title">{{ .Params.headline }}<br><span>{{ .Params.highlight }}</span></h1><p class="us-lead">{{ .Params.intro }}</p></div>
+      <div class="us-page-symbol" aria-hidden="true"><span>{{ partial "us/symbol.html" "asterisk" }}</span><small>MADE OF<br>MEMORIES.</small></div>
+    </section>
+  </div>
+  <main id="us-main" class="us-container us-page-content">
+    {{ partial (printf "us/pages/%s.html" .Params.view) . }}
+  </main>
+  {{ if ne .Params.view "advise" }}<section class="us-final-cta"><div class="us-container"><p class="us-eyebrow">LET'S WRITE OUR STORY</p><h2>Một ý tưởng của bạn.<br><span>Một câu chuyện của chúng mình.</span></h2><a class="us-button" href="{{ "advise/" | relURL }}">Lên ý tưởng cùng US <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></a><span class="us-cta-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span></div></section>{{ end }}
+</div>

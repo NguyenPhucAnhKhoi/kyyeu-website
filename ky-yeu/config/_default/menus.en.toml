@@ -7,7 +7,7 @@ url = "services/"
 weight = 1
 
 [[main]]
-name = "Chủ đề"
+name = "Album & chủ đề"
 url = "concept/"
 weight = 2
 
@@ -22,7 +22,7 @@ url = "contact/"
 weight = 4
 
 [[main]]
-name = "Thanh Toán"
+name = "Bộ sưu tập"
 url = "payment/"
 weight = 5
 
@@ -33,7 +33,7 @@ url = "services/"
 weight = 1
 
 [[footer]]
-name = "Chủ đề"
+name = "Album & chủ đề"
 url = "concept/"
 weight = 2
 
@@ -48,6 +48,16 @@ url = "contact/"
 weight = 4
 
 [[footer]]
-name = "Thanh toán"
+name = "Bộ sưu tập"
 url = "payment/"
 weight = 5
+
+[[footer]]
+name = "Câu chuyện US"
+url = "about/"
+weight = 6
+
+[[footer]]
+name = "US Journal"
+url = "blog/"
+weight = 7

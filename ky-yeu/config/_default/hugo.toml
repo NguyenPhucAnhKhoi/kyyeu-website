@@ -1,10 +1,10 @@
 ######################## default configuration ####################
 baseURL = "/"
 locale = "vi"
-title = "Hargo | Hugo Ecommerce Site"
+title = "US Studio — Một thời là chúng ta."
 theme = "hargo-hugo"
 # Default time zone for time stamps; use any valid tz database name: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
-timeZone = "America/New_York"
+timeZone = "Asia/Ho_Chi_Minh"
 # post pagination
 pagination.pagerSize = 10 # see https://gohugo.io/extras/pagination/
 # post excerpt
@@ -88,8 +88,8 @@ link = "plugins/google-map/gmap.js"
 logo = "images/logo.png"
 home = "Trang chủ"
 # Meta data
-description = "This is meta description"
-author = "Themefisher"
+description = "US Studio — Chụp ảnh kỷ yếu và câu chuyện thanh xuân của lớp bạn."
+author = "US Studio"
 # google map
 gmapAPI = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"
 mapLatitude = "51.5223477"

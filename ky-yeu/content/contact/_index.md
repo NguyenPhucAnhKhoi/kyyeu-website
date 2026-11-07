@@ -1,7 +1,11 @@
 ---
-title: "Contact"
-date: 2019-10-17T11:22:16+06:00
+title: "Liên hệ"
+eyebrow: "A LITTLE HELLO, A BIG MEMORY"
+headline: "Một lời chào."
+highlight: "Bắt đầu một câu chuyện."
+intro: "Trao đổi về concept, lịch trình và những điều lớp bạn muốn giữ lại. Mình cùng chuẩn bị cho một ngày đáng nhớ."
+type: "us-page"
+view: "contact"
 draft: false
-description : "this is a meta description"
+description: "Trao đổi về concept, lịch trình và những điều lớp bạn muốn giữ lại. Mình cùng chuẩn bị cho một ngày đáng nhớ."
 ---
-

@@ -1,25 +1,21 @@
 ---
-title: "Lower Back Pain? Self-Administered Acupressure Could Help"
-date: 2019-10-17T05:22:16.000Z
+title: "5 điều nên chuẩn bị trước buổi chụp kỷ yếu"
+eyebrow: "US JOURNAL"
+headline: "5 điều nên chuẩn bị trước buổi chụp kỷ yếu"
+highlight: ""
+intro: "Bắt đầu bằng câu chuyện và một kế hoạch vừa sức cho cả nhóm."
+type: "us-page"
+view: "article"
+description: "Bắt đầu bằng câu chuyện và một kế hoạch vừa sức cho cả nhóm."
 draft: false
-description: "this is a meta description"
-image: "images/blog/post-1.jpg"
-author: "John Doe"
 ---
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore
-
-aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.m dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
-
-Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilis
-
-> And yes, it does attach an image of you selecting a text on Medium instead of just quoting the text. What a mess with blog.
-
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore
-
-aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
-
-Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilis
+## 1. Chọn điều muốn nhớ
+Một lần bảo vệ đồ án, góc thư viện hay quán quen sau giờ học? Chọn vài kỷ niệm chung làm điểm bắt đầu, thay vì chỉ chọn màu ảnh.
+## 2. Thống nhất quy mô và ngân sách
+Ghi rõ sĩ số, người phụ trách và dịch vụ cần có. Phân biệt giá theo người, theo nhóm và theo sản phẩm để dự trù đúng.
+## 3. Xin phép địa điểm
+Trao đổi với trường trước khi chụp ở thư viện, phòng lab hoặc khu vực hạn chế. Chuẩn bị một phương án khi trời mưa.
+## 4. Trang phục có điểm chung
+Chọn bảng màu thống nhất nhưng để mỗi người thoải mái thể hiện cá tính. Chuẩn bị giày dễ đi và nước uống.
+## 5. Dành chỗ cho khoảnh khắc tự nhiên
+Đừng xếp kín lịch tạo dáng. Những phút trò chuyện và nghỉ giữa buổi cũng là một phần câu chuyện của lớp.

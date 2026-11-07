@@ -1,0 +1,162 @@
+[
+  {
+    "id": "classbook",
+    "name": "US Classbook",
+    "category": "keepsakes",
+    "label": "Ấn phẩm kỷ niệm",
+    "price": 259000,
+    "display": "259.000đ",
+    "unit": "cuốn",
+    "min": 20,
+    "limit": "Tối thiểu 20 cuốn",
+    "tagline": "A book of memories, written by us.",
+    "description": "Một cuốn kỷ yếu như tạp chí riêng của lớp: chân dung, đồ án, câu lạc bộ và những ngày cùng trưởng thành.",
+    "items": [
+      "Chân dung và giới thiệu từng thành viên",
+      "Câu chuyện ngành học, hậu trường và ảnh tập thể",
+      "Trang lưu bút, chữ ký và lời nhắn",
+      "Mã QR dẫn tới album kỷ niệm số"
+    ],
+    "delivery": "Ấn phẩm được thiết kế theo bản sắc tập thể; quy cách in và lịch bàn giao được thống nhất khi tư vấn."
+  },
+  {
+    "id": "storytelling",
+    "name": "US Storytelling",
+    "category": "storytelling",
+    "label": "Ảnh & phim kể chuyện",
+    "price": 3490000,
+    "display": "3.490.000đ",
+    "unit": "nhóm",
+    "min": 1,
+    "limit": "Tối đa 10 người / nhóm",
+    "tagline": "Not just how we looked, but how we lived.",
+    "description": "Ghi lại tương tác tự nhiên, lời kể và những góc quen thuộc trong những ngày cuối ở giảng đường.",
+    "items": [
+      "Chụp ảnh tại địa điểm quen thuộc của nhóm",
+      "Phỏng vấn ngắn về thời sinh viên",
+      "Phim storytelling khoảng 1–2 phút",
+      "Album ảnh đã hậu kỳ"
+    ],
+    "delivery": "Album ảnh và phim ngắn; cùng lên câu hỏi, địa điểm và lịch ghi hình trước buổi chụp."
+  },
+  {
+    "id": "last-walk",
+    "name": "US Last Walk",
+    "category": "experiences",
+    "label": "Hành trình trong trường",
+    "price": 1690000,
+    "display": "1.690.000đ",
+    "unit": "nhóm",
+    "min": 1,
+    "limit": "Tối đa 6 người / nhóm",
+    "tagline": "One last walk through the places we called ours.",
+    "description": "Đi qua thư viện, giảng đường, phòng lab và những nơi đã chứng kiến hành trình đại học của nhóm bạn.",
+    "items": [
+      "Tối đa 3 địa điểm trong trường",
+      "Lịch trình riêng theo khoa và ngành học",
+      "20 ảnh đã chỉnh sửa",
+      "Bản đồ kỷ niệm kỹ thuật số"
+    ],
+    "delivery": "20 ảnh hậu kỳ và bản đồ lưu dấu những địa điểm có ý nghĩa với nhóm."
+  },
+  {
+    "id": "portrait",
+    "name": "US Portrait",
+    "category": "photography",
+    "label": "Chân dung sinh viên",
+    "price": 399000,
+    "display": "399.000đ",
+    "unit": "người",
+    "min": 1,
+    "limit": "Một concept / người",
+    "tagline": "A portrait of who you were before you left.",
+    "description": "Một bộ chân dung cho cá tính, ngành học và dấu ấn riêng của bạn trước khi rời giảng đường.",
+    "items": [
+      "Buổi chụp cá nhân khoảng 30 phút",
+      "Một concept trang phục tự chọn",
+      "8 ảnh đã hậu kỳ",
+      "Một ảnh in 13 × 18 cm"
+    ],
+    "delivery": "8 ảnh hậu kỳ và một ảnh in; trao đổi trang phục và tinh thần bộ ảnh trước buổi chụp."
+  },
+  {
+    "id": "memory-box",
+    "name": "US Memory Box",
+    "category": "keepsakes",
+    "label": "Hộp ký ức",
+    "price": 249000,
+    "display": "249.000đ",
+    "unit": "hộp",
+    "min": 1,
+    "limit": "Hộp cá nhân theo tên lớp",
+    "tagline": "A little box full of our time together.",
+    "description": "Cất những điều nhỏ bé của thời sinh viên vào một chiếc hộp: ảnh, lời nhắn và kỷ niệm của chúng mình.",
+    "items": [
+      "Hộp lưu niệm theo tên lớp",
+      "Bộ ảnh mini của tập thể",
+      "Thiệp viết tay, sticker và postcard",
+      "Thẻ lưu câu nói hoặc kỷ niệm riêng"
+    ],
+    "delivery": "Hộp lưu niệm cá nhân hóa; số lượng ảnh và quy cách được xác nhận trước khi thực hiện."
+  },
+  {
+    "id": "voices",
+    "name": "US Voices",
+    "category": "storytelling",
+    "label": "Lời nhắn & âm thanh",
+    "price": 1490000,
+    "display": "1.490.000đ",
+    "unit": "lớp",
+    "min": 1,
+    "limit": "Tối đa 30 người / lớp",
+    "tagline": "Someday, we will want to hear these voices again.",
+    "description": "Những lời nhắn hôm nay dành cho chúng ta của mười năm sau, được kể bằng chính giọng nói của mỗi người.",
+    "items": [
+      "Thu âm lời nhắn của các thành viên",
+      "Câu hỏi gợi mở về kỷ niệm đại học",
+      "Biên tập audio khoảng 3–5 phút",
+      "Mã QR có thể ghép vào US Classbook"
+    ],
+    "delivery": "Audio tổng hợp và mã QR; thống nhất nội dung và cách chia sẻ với tập thể."
+  },
+  {
+    "id": "camera-hiring",
+    "name": "US Camera Hiring",
+    "category": "experiences",
+    "label": "Tự ghi lại câu chuyện",
+    "price": 299000,
+    "display": "299.000đ",
+    "unit": "ngày",
+    "min": 1,
+    "limit": "Một máy / 24 giờ",
+    "tagline": "Your memories, through your own lens.",
+    "description": "Mượn một chiếc máy ảnh để chính các thành viên ghi lại góc nhìn mà người ngoài có thể bỏ lỡ.",
+    "items": [
+      "Máy ảnh kỹ thuật số nhỏ gọn",
+      "Pin, dây đeo và thẻ nhớ",
+      "Hướng dẫn dùng máy và gợi ý khoảnh khắc",
+      "Bàn giao ảnh gốc sau khi trả máy"
+    ],
+    "delivery": "Ảnh gốc của nhóm; điều kiện thuê, đặt cọc và hoàn trả cần được xác nhận riêng."
+  },
+  {
+    "id": "next-chapter",
+    "name": "US Next Chapter",
+    "category": "photography",
+    "label": "Bước vào hành trình mới",
+    "price": 499000,
+    "display": "499.000đ",
+    "unit": "người",
+    "min": 1,
+    "limit": "Chân dung nghề nghiệp",
+    "tagline": "The next chapter starts with you.",
+    "description": "Chân dung cho CV, LinkedIn và hồ sơ cá nhân — từ một sinh viên đến phiên bản sẵn sàng bước tiếp.",
+    "items": [
+      "Buổi chụp chân dung cá nhân",
+      "6 ảnh hậu kỳ phong cách chuyên nghiệp",
+      "Ảnh phù hợp CV và LinkedIn",
+      "Profile card kỹ thuật số"
+    ],
+    "delivery": "6 ảnh hậu kỳ và profile card; trao đổi định hướng nghề nghiệp, trang phục và phông nền."
+  }
+]

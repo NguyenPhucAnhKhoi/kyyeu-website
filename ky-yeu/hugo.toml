@@ -1,4 +1,5 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = '/'
+locale = 'vi'
+title = 'US Studio — Một thời là chúng ta.'
 theme = 'hargo-hugo'
+timeZone = 'Asia/Ho_Chi_Minh'
