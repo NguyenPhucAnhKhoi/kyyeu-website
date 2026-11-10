@@ -4,13 +4,13 @@
 {{ if $us }}
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#06070b">
+  <meta name="theme-color" content="#10051f">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — US Studio{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}US Studio — Một thời là chúng ta. Ảnh, phim, yearbook và ký ức dành cho sinh viên đại học.{{ end }}">
   <link rel="icon" href="{{ "images/us-favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}?v=purple-20261109">
+  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=purple-20261109">
+  <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}?v=purple-20261109">
   <script src="{{ "js/us-site.js" | relURL }}" defer></script>
   <script id="us-service-catalog" type="application/json">{{ site.Data.us_services | jsonify | safeJS }}</script>
   <script src="{{ "js/us-collection.js" | relURL }}" defer></script>

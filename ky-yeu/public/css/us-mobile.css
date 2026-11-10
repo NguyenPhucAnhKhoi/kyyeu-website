@@ -24,7 +24,7 @@
     background: #ffffff08;
     color: #fff;
   }
-  .us-menu-toggle[aria-expanded="true"] { background: #003dff40; border-color: #7795ff; }
+  .us-menu-toggle[aria-expanded="true"] { background: #7928ca40; border-color: #bb85e8; }
   .us-menu-icon { display: flex; flex-direction: column; gap: 6px; }
   .us-menu-icon > span { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .18s; }
   .us-menu-toggle[aria-expanded="true"] .us-menu-icon > span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -44,14 +44,14 @@
     align-items: stretch;
     gap: 5px;
     padding: 12px;
-    background: #0c1125;
-    border: 1px solid #53669b66;
+    background: #211035;
+    border: 1px solid #8855a866;
     border-radius: 18px;
     box-shadow: 0 22px 60px #0009;
   }
   .us-home .us-menu.is-open { display: flex; }
   .us-home .us-menu a { justify-content: flex-start; min-height: 48px; padding: 12px 16px; border-radius: 10px; font-size: 14px; }
-  .us-home .us-menu a[aria-current="page"] { color: #d5dfff; background: #003dff30; border-color: #7795ff55; }
+  .us-home .us-menu a[aria-current="page"] { color: #eedbff; background: #7928ca30; border-color: #bb85e855; }
   .us-site .us-hero, .us-site .us-page-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .us-hero-copy, .us-page-hero > div, .us-advice-layout > *, .us-contact-grid > *, .us-payment-layout > * { min-width: 0; }
   .us-site .us-hero { padding-top: 32px; padding-bottom: 60px; gap: 40px; }
@@ -73,7 +73,7 @@
     line-height: 1.5;
   }
   .us-site .us-field textarea { min-height: 144px; }
-  .us-site .us-field input:focus, .us-site .us-field select:focus, .us-site .us-field textarea:focus { border-color: #003dff; }
+  .us-site .us-field input:focus, .us-site .us-field select:focus, .us-site .us-field textarea:focus { border-color: #7928ca; }
   .us-site .us-advice-layout, .us-site .us-contact-grid, .us-site .us-payment-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .us-site .us-form-help, .us-site .us-draft-status, .us-site .us-info-note { font-size: 12px; line-height: 1.8; }
   .us-site .us-faq summary { min-height: 44px; padding-block: 10px; font-size: 15px; }
