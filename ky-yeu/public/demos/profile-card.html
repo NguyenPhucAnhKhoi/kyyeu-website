@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Profile Card — Hồ Sơ Kỹ Thuật Số Ứng Tuyển</title>
+  <!-- Tải Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải font Inter & JetBrains Mono từ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Cấu hình Tailwind mở rộng bảng màu & font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#060a13',
+              900: '#0b1120',
+              850: '#10192d',
+              800: '#162038',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Nền lưới kỹ thuật số tinh tế & hiệu ứng ánh sáng nền */
+    html, body {
+      background-color: #060a13;
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow:
+        0 24px 60px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-subcard {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .glass-subcard:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(15, 25, 46, 0.9);
+    }
+
+    /* Tối ưu hóa chế độ In / Lưu thành PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .glass-card,
+      .glass-subcard {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .text-slate-300,
+      .text-slate-400,
+      .text-slate-200 {
+        color: #334155 !important;
+      }
+      .text-emerald-400,
+      .text-cyan-400 {
+        color: #047857 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern relative selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Các vệt sáng nền trang trí (ẩn khi in) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden no-print" aria-hidden="true">
+    <div class="absolute -top-32 -left-24 h-80 w-80 rounded-full bg-emerald-500/12 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-cyan-500/12 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Thanh điều hướng trên cùng gọn gàng -->
+  <header class="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-4 pt-5 pb-2 sm:px-6 no-print">
+    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-400">
+      <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-mono tracking-tight text-slate-300">AI.CARD // HCMUS</span>
+      <span class="hidden sm:inline text-slate-600">•</span>
+      <span id="availabilityBadge" class="hidden sm:inline text-emerald-400/90 font-medium">Sẵn sàng thực tập &amp; Junior AI / ML Engineer</span>
+    </div>
+  </header>
+
+  <!-- Khung Profile Card chính -->
+  <main class="relative z-10 mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6 print-container">
+    <article class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10">
+      <!-- PHẦN 1: HEADER PROFILE -->
+      <section class="border-b border-slate-800/90 pb-7">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+          <!-- Avatar chân dung kèm fallback Monogram -->
+          <div class="relative shrink-0 self-start sm:self-center">
+            <div class="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 p-[2.5px] shadow-lg shadow-emerald-500/20">
+              <div class="relative h-full w-full overflow-hidden rounded-[14px] bg-slate-900">
+                <img
+                  id="avatarImage"
+                  src="avatar-cv.jpg?v=2"
+                  alt="Ảnh chân dung Trương Gia Bình"
+                  class="h-full w-full object-cover object-[center_22%]"
+                  onerror="this.classList.add('hidden'); document.getElementById('avatarMonogram').classList.remove('hidden');"
+                />
+                <div
+                  id="avatarMonogram"
+                  class="hidden flex h-full w-full items-center justify-center bg-slate-900 font-mono text-2xl sm:text-3xl font-bold tracking-wider bg-gradient-to-br from-emerald-300 to-cyan-300 bg-clip-text text-transparent select-none"
+                >
+                  TB
+                </div>
+              </div>
+            </div>
+            <span
+              title="Đang mở cơ hội thực tập / việc làm AI"
+              class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-slate-900 bg-emerald-400 no-print"
+            ></span>
+          </div>
+
+          <!-- Thông tin định danh & Headline -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1
+                id="profileName"
+                class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
+              >
+                Trương Gia Bình
+              </h1>
+              <span
+                id="profileTag"
+                class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs text-cyan-300"
+              >
+                HCMUS · AI
+              </span>
+            </div>
+
+            <p
+              id="profileHeadline"
+              class="text-sm sm:text-base font-medium bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent"
+            >
+              AI Engineering Student • Machine Learning &amp; Deep Learning Enthusiast
+            </p>
+
+            <!-- Học vấn nổi bật -->
+            <div class="flex items-start sm:items-center gap-1.5 text-xs sm:text-sm text-slate-200">
+              <svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              <span id="profileEducation">Cử nhân Trí tuệ nhân tạo (Artificial Intelligence) - Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (HCMUS)</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span id="profileLocation">TP. Hồ Chí Minh, Việt Nam</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span id="profileEmailText" class="font-mono text-xs sm:text-sm text-slate-300">binh.truonggia.ai@student.hcmus.edu.vn</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GIỚI THIỆU NGẮN & LIÊN KẾT MẠNG XÃ HỘI -->
+      <section class="mt-6 space-y-5">
+        <div class="space-y-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tóm tắt hồ sơ</h2>
+          <p id="profileBio" class="text-sm sm:text-[15px] leading-relaxed text-slate-300">
+            Sinh viên ngành Trí tuệ nhân tạo tại Trường Đại học Khoa học Tự nhiên - ĐHQG TP.HCM (HCMUS), định hướng nghiên cứu và phát triển ứng dụng Machine Learning, Deep Learning, Computer Vision và Xử lý ngôn ngữ tự nhiên (NLP). Đam mê biến các mô hình học sâu và thuật toán tối ưu thành sản phẩm AI có tính ứng dụng cao, giải quyết hiệu quả các bài toán thực tiễn.
+          </p>
+        </div>
+
+        <!-- Kết nối & Hồ sơ trực tuyến: GitHub, LinkedIn -->
+        <div class="flex flex-col justify-start gap-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kết nối &amp; Hồ sơ trực tuyến</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              id="linkGithub"
+              class="glass-subcard flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 select-none"
+            >
+              <span class="inline-flex shrink-0 items-center gap-2.5 font-medium">
+                <svg class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </span>
+              <span id="githubLabel" class="font-mono text-xs text-slate-400 whitespace-nowrap text-right">/truonggiabinh-ai</span>
+            </div>
+
+            <div
+              id="linkLinkedin"
+              class="glass-subcard flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 select-none"
+            >
+              <span class="inline-flex shrink-0 items-center gap-2.5 font-medium">
+                <svg class="h-4 w-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+              </span>
+              <span id="linkedinLabel" class="font-mono text-xs text-slate-400 whitespace-nowrap text-right">/in/truonggiabinh-ai</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 2: KỸ NĂNG KỸ THUẬT CỐT LÕI (SKILLS & FOCUS AREAS) -->
+      <section class="mt-8 border-t border-slate-800/90 pt-7">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-white">Kỹ năng kỹ thuật &amp; Trọng tâm</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Ngôn ngữ lập trình, nền tảng thuật toán, AI/ML và hạ tầng phát triển</p>
+          </div>
+          <span id="skillCountBadge" class="rounded-lg bg-slate-800/90 border border-slate-700/80 px-2.5 py-1 font-mono text-xs text-emerald-300">
+            6 trọng tâm
+          </span>
+        </div>
+
+        <div id="skillsContainer" class="flex flex-wrap gap-2.5">
+          <!-- Các pill kỹ năng được render động từ JS -->
+        </div>
+      </section>
+
+      <!-- PHẦN 3: DỰ ÁN NỔI BẬT, KINH NGHIỆM & THÀNH TÍCH -->
+      <section class="mt-8 border-t border-slate-800/90 pt-7">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-white">Dự án tiêu biểu, Kinh nghiệm &amp; Cuộc thi</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Những sản phẩm, nghiên cứu và hoạt động nổi bật trong quá trình học tập</p>
+          </div>
+          <span class="font-mono text-xs text-cyan-300/90">Selected Highlights</span>
+        </div>
+
+        <div id="highlightsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <!-- Các thẻ highlight được render động từ JS -->
+        </div>
+      </section>
+
+      <!-- Chân trang nhỏ trong Card -->
+      <footer class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-800/80 pt-5 text-xs text-slate-500">
+        <span id="footerNote">Cập nhật lần cuối: Tháng 11, 2026 · Digital Candidate Card</span>
+        <span class="font-mono text-slate-500">Python · PyTorch · Computer Vision · NLP</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const DEFAULT_AVATAR_SRC = 'avatar-cv.jpg?v=2';
+
+    /**
+     * Dữ liệu mặc định cho hồ sơ Trương Gia Bình - Sinh viên ngành Trí tuệ nhân tạo (HCMUS)
+     */
+    const DEFAULT_PROFILE = {
+      avatarUrl: DEFAULT_AVATAR_SRC,
+      name: 'Trương Gia Bình',
+      tag: 'HCMUS · AI',
+      headline: 'AI Engineering Student • Machine Learning & Deep Learning Enthusiast',
+      education: 'Cử nhân Trí tuệ nhân tạo (Artificial Intelligence) - Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (HCMUS)',
+      location: 'TP. Hồ Chí Minh, Việt Nam',
+      email: 'binh.truonggia.ai@student.hcmus.edu.vn',
+      bio: 'Sinh viên ngành Trí tuệ nhân tạo tại Trường Đại học Khoa học Tự nhiên - ĐHQG TP.HCM (HCMUS), định hướng nghiên cứu và phát triển ứng dụng Machine Learning, Deep Learning, Computer Vision và Xử lý ngôn ngữ tự nhiên (NLP). Đam mê biến các mô hình học sâu và thuật toán tối ưu thành sản phẩm AI có tính ứng dụng cao, giải quyết hiệu quả các bài toán thực tiễn.',
+      github: 'https://github.com/truonggiabinh-ai',
+      linkedin: 'https://linkedin.com/in/truonggiabinh-ai',
+      skills: [
+        'Python',
+        'C++',
+        'PyTorch',
+        'TensorFlow',
+        'Computer Vision',
+        'NLP',
+        'Data Structures & Algorithms',
+        'Git/Linux',
+      ],
+      highlights: [
+        {
+          type: 'Computer Vision · HCMUS',
+          title: 'Real-Time Traffic & Document Vision Pipeline',
+          description: 'Huấn luyện và tối ưu mô hình nhận diện đối tượng & trích xuất thông tin tài liệu tiếng Việt thời gian thực với độ chính xác cao.',
+          stack: 'Python · PyTorch · OpenCV',
+        },
+        {
+          type: 'NLP & LLM Research',
+          title: 'Vietnamese Academic RAG & QA System',
+          description: 'Xây dựng hệ thống truy xuất ngữ nghĩa và hỏi đáp tài liệu học thuật tiếng Việt sử dụng Transformer embeddings và reranking.',
+          stack: 'PyTorch · HuggingFace · FastAPI',
+        },
+        {
+          type: 'Algorithms & AI Challenge',
+          title: 'HCMUS AI Hackathon & Competitive Coding',
+          description: 'Phát triển giải pháp học máy cho bài toán dự báo chuỗi thời gian và tối ưu thuật toán đồ thị, quy hoạch động trên C++.',
+          stack: 'C++ · TensorFlow · Linux',
+        },
+      ],
+    };
+
+    const currentProfile = DEFAULT_PROFILE;
+
+    /**
+     * Tạo chữ viết tắt monogram từ họ tên
+     */
+    function getMonogram(name) {
+      const clean = (name || '').trim();
+      if (!clean) return 'CS';
+      const parts = clean.split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    /**
+     * Chỉ giữ phần handle ngắn gọn (bỏ tên miền github.com / linkedin.com)
+     */
+    function formatShortUrl(url, fallback) {
+      try {
+        const u = new URL(url);
+        const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+        return path || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    /**
+     * Escape HTML để tránh XSS khi chèn chuỗi
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Báo chiều cao thực tế ra trang cha để hiển thị trọn vẹn không bị thanh cuộn
+     */
+    function notifyParentHeight() {
+      if (window.parent === window) return;
+      const height = Math.ceil(document.body.scrollHeight);
+      if (height > 0) {
+        window.parent.postMessage({ type: 'us-iframe-height', height }, '*');
+      }
+    }
+
+    /**
+     * Render toàn bộ giao diện Profile Card từ dữ liệu hiện tại
+     */
+    function renderProfileCard() {
+      const p = currentProfile;
+
+      // Cập nhật Avatar chân dung & Monogram fallback
+      const avatarImg = document.getElementById('avatarImage');
+      const avatarMono = document.getElementById('avatarMonogram');
+
+      avatarMono.textContent = getMonogram(p.name);
+      const targetSrc = p.avatarUrl || DEFAULT_AVATAR_SRC;
+
+      if (avatarImg.getAttribute('src') !== targetSrc) {
+        avatarImg.classList.remove('hidden');
+        avatarMono.classList.add('hidden');
+        avatarImg.src = targetSrc;
+      }
+
+      document.getElementById('profileName').textContent = p.name || 'Trương Gia Bình';
+      document.getElementById('profileTag').textContent = p.tag || 'HCMUS · AI';
+      document.getElementById('profileHeadline').textContent = p.headline || '';
+      document.getElementById('profileEducation').textContent = p.education || '';
+      document.getElementById('profileLocation').textContent = p.location || 'TP. Hồ Chí Minh, Việt Nam';
+      document.getElementById('profileEmailText').textContent = p.email || '';
+      document.getElementById('profileBio').textContent = p.bio || '';
+
+      // Cập nhật nhãn liên kết (chỉ hiển thị minh họa)
+      document.getElementById('githubLabel').textContent = formatShortUrl(p.github, 'github.com');
+      document.getElementById('linkedinLabel').textContent = formatShortUrl(p.linkedin, 'linkedin.com');
+
+      // Render danh sách kỹ năng
+      const skillsContainer = document.getElementById('skillsContainer');
+      const skillCountBadge = document.getElementById('skillCountBadge');
+      const skills = (p.skills || []).filter(Boolean);
+      skillCountBadge.textContent = `${skills.length} kỹ năng`;
+
+      skillsContainer.innerHTML = skills
+        .map((skill, idx) => {
+          const isEmerald = idx % 2 === 0;
+          const badgeStyle = isEmerald
+            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200 hover:border-emerald-400/60'
+            : 'border-cyan-500/30 bg-cyan-500/10 text-cyan-200 hover:border-cyan-400/60';
+          const dotStyle = isEmerald ? 'bg-emerald-400' : 'bg-cyan-400';
+
+          return `
+            <span class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition ${badgeStyle}">
+              <span class="h-1.5 w-1.5 rounded-full ${dotStyle}"></span>
+              <span>${escapeHtml(skill)}</span>
+            </span>
+          `;
+        })
+        .join('');
+
+      // Render 3 thẻ Highlights / Dự án / Kinh nghiệm
+      const highlightsGrid = document.getElementById('highlightsGrid');
+      highlightsGrid.innerHTML = (p.highlights || [])
+        .map((item, idx) => {
+          const accentText = idx === 1 ? 'text-cyan-300' : 'text-emerald-300';
+          const pillBorder =
+            idx === 1
+              ? 'border-cyan-500/25 bg-cyan-500/10 text-cyan-200'
+              : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-200';
+
+          return `
+            <div class="glass-subcard flex flex-col justify-between rounded-2xl p-4 sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider ${accentText}">
+                    ${escapeHtml(item.type || 'Highlight')}
+                  </span>
+                  <span class="font-mono text-[11px] text-slate-500">0${idx + 1}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-semibold text-white mb-1.5">
+                  ${escapeHtml(item.title || 'Dự án nổi bật')}
+                </h3>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
+                  ${escapeHtml(item.description || '')}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <span class="rounded-lg border px-2.5 py-1 font-mono text-[11px] ${pillBorder}">
+                  ${escapeHtml(item.stack || 'Tech Stack')}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Cập nhật tiêu đề tab trình duyệt
+      if (p.name) {
+        document.title = `${p.name} — AI Engineering Digital Profile Card`;
+      }
+
+      notifyParentHeight();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProfileCard();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(notifyParentHeight).observe(document.body);
+      }
+      window.addEventListener('load', notifyParentHeight);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(notifyParentHeight);
+      }
+    });
+  </script>
+</body>
+</html>

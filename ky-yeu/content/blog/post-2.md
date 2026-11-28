@@ -16,4 +16,4 @@ Từ ngày nhập học, dự án đầu tiên đến đồ án cuối khóa. Ch
 ## Chốn quen và lời nhắn
 Thêm trang về giảng đường, câu lạc bộ, quán quen hoặc góc học nhóm. Dành khoảng trống cho chữ ký và những lời nhắn viết tay.
 ## Kết nối ký ức số
-Một mã QR có thể dẫn tới album hoặc lời nhắn US Voices. Kiểm tra quyền truy cập và sự đồng ý của thành viên trước khi chia sẻ.
+Một mã QR có thể dẫn tới album ảnh hoặc phim ngắn kỷ niệm của lớp. Kiểm tra quyền truy cập và sự đồng ý của thành viên trước khi chia sẻ.

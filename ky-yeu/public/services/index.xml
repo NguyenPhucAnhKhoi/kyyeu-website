@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Dịch vụ on US Studio — Một thời là chúng ta.</title>
-		<link>https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/services/</link>
+		<link>/services/</link>
 		<description>Recent content in Dịch vụ on US Studio — Một thời là chúng ta.</description>
 		<generator>Hugo</generator>
 		<language>vi</language>
@@ -10,6 +10,48 @@
 		
 		
 		
-			<atom:link href="https://animated-space-winner-v55vq9ggpqx3wppw-1313.app.github.dev/services/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="/services/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>US Camera Hiring – Kỷ niệm qua góc nhìn của bạn</title>
+				<link>/services/camera-hiring/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/camera-hiring/</guid>
+				<description>&lt;p&gt;US Camera Hiring là dịch vụ cho thuê máy ảnh kỹ thuật số, mang đến cơ hội để sinh viên tự mình ghi lại những khoảnh khắc đáng nhớ trong hành trình đại học. Thay vì phụ thuộc vào nhiếp ảnh gia, mỗi thành viên có thể trở thành người kể chuyện, tự do lưu giữ những cuộc trò chuyện, những buổi tụ họp và cả những khoảnh khắc đời thường mà người ngoài có thể vô tình bỏ lỡ.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>US Classbook – Cuốn sách của thanh xuân</title>
+				<link>/services/classbook/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/classbook/</guid>
+				<description>&lt;p&gt;US Classbook là dịch vụ thiết kế và sản xuất ấn phẩm kỷ yếu mang phong cách tạp chí riêng dành cho từng lớp. Không chỉ là một cuốn album ảnh thông thường, US Classbook lưu giữ chân dung, cá tính của từng thành viên, những câu chuyện về ngành học, đồ án, hoạt động câu lạc bộ và những khoảnh khắc đáng nhớ trong suốt hành trình đại học.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>US Family – Niềm tự hào của gia đình</title>
+				<link>/services/family/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/family/</guid>
+				<description>&lt;p&gt;US Family là dịch vụ chụp ảnh gia đình trong ngày lễ tốt nghiệp, giúp tân cử nhân lưu giữ trọn vẹn khoảnh khắc rạng rỡ nhất bên cha mẹ và những người thân đã luôn yêu thương, đồng hành suốt chặng đường đại học. Giữa không khí trang trọng và hân hoan của buổi lễ, US không chỉ chụp những bức ảnh kỷ niệm trong lễ phục tốt nghiệp mà còn bắt trọn những cái ôm chúc mừng, bó hoa trao tay, ánh mắt tự hào và nụ cười hạnh phúc tự nhiên của cả nhà.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>US Next Chapter – Khởi đầu hành trình mới</title>
+				<link>/services/next-chapter/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/next-chapter/</guid>
+				<description>&lt;p&gt;US Next Chapter là dịch vụ chụp ảnh chân dung nghề nghiệp dành cho sinh viên đang chuẩn bị bước vào môi trường làm việc sau khi tốt nghiệp. Khác với US Portrait tập trung vào cá tính và dấu ấn thời sinh viên, US Next Chapter hướng đến việc xây dựng hình ảnh cá nhân chỉn chu, tự tin và chuyên nghiệp, phù hợp với định hướng nghề nghiệp của mỗi khách hàng.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>US Portrait – Dấu ấn của riêng bạn</title>
+				<link>/services/portrait/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/portrait/</guid>
+				<description>&lt;p&gt;US Portrait là dịch vụ chụp ảnh chân dung cá nhân dành cho sinh viên, giúp lưu giữ hình ảnh, cá tính và những dấu ấn riêng trước khi khép lại hành trình đại học. Thay vì giới hạn trong những khuôn mẫu chụp ảnh kỷ yếu truyền thống, US tạo không gian để mỗi cá nhân tự do thể hiện phong cách, sở thích và bản sắc của mình.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>US Storytelling – Câu chuyện của chúng mình</title>
+				<link>/services/storytelling/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/services/storytelling/</guid>
+				<description>&lt;p&gt;US Storytelling là dịch vụ chụp ảnh kết hợp sản xuất phim kể chuyện, giúp lưu giữ những năm tháng đại học một cách chân thực và giàu cảm xúc. Thay vì những bộ ảnh kỷ yếu tạo dáng truyền thống, US tập trung ghi lại những tương tác tự nhiên, những địa điểm quen thuộc và câu chuyện riêng của từng nhóm bạn.&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>

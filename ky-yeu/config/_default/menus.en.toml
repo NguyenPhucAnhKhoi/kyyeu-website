@@ -6,10 +6,11 @@ name = "Dịch vụ"
 url = "services/"
 weight = 1
 
-[[main]]
-name = "Album & chủ đề"
-url = "concept/"
-weight = 2
+# Tạm vô hiệu hóa Album & chủ đề
+# [[main]]
+# name = "Album & chủ đề"
+# url = "concept/"
+# weight = 2
 
 [[main]]
 name = "Tư vấn"
@@ -21,10 +22,11 @@ name = "Liên hệ"
 url = "contact/"
 weight = 4
 
-[[main]]
-name = "Bộ sưu tập"
-url = "payment/"
-weight = 5
+# Tạm ẩn trên thanh điều hướng chính
+# [[main]]
+# name = "Bộ sưu tập"
+# url = "payment/"
+# weight = 5
 
 ############# footer menu #############
 [[footer]]
@@ -32,10 +34,11 @@ name = "Dịch vụ"
 url = "services/"
 weight = 1
 
-[[footer]]
-name = "Album & chủ đề"
-url = "concept/"
-weight = 2
+# Tạm vô hiệu hóa Album & chủ đề
+# [[footer]]
+# name = "Album & chủ đề"
+# url = "concept/"
+# weight = 2
 
 [[footer]]
 name = "Tư vấn"

@@ -1,63 +1,45 @@
 [
   {
+    "id": "storytelling",
+    "name": "US Storytelling",
+    "category": "storytelling",
+    "label": "Ảnh & phim kể chuyện",
+    "price": 259000,
+    "display": "259.000đ",
+    "unit": "bạn",
+    "min": 1,
+    "limit": "",
+    "tagline": "Not just how we looked, but how we lived.",
+    "description": "Cùng nhau lưu giữ những khoảnh khắc đáng nhớ bên thầy cô và bạn bè trong tiết học cuối cùng.",
+    "items": [
+      "Lên ý tưởng và thống nhất các cảnh quay với đại diện lớp",
+      "Chụp ảnh cả lớp và từng nhóm bạn cùng thầy cô tại trường",
+      "Lưu giữ khoảnh khắc cùng với 1 concept tự chọn",
+      "Dựng phim kỷ yếu kể chuyện về buổi học cuối cùng (30–45 giây)",
+      "Bàn giao album ảnh kỷ yếu đã hậu kỳ"
+    ],
+    "delivery": "Album ảnh kỷ yếu đã hậu kỳ và phim kể chuyện về buổi học cuối cùng (30–45 giây); cùng lên ý tưởng, địa điểm và lịch ghi hình với đại diện lớp trước buổi chụp."
+  },
+  {
     "id": "classbook",
     "name": "US Classbook",
     "category": "keepsakes",
     "label": "Ấn phẩm kỷ niệm",
-    "price": 259000,
-    "display": "259.000đ",
+    "price": 199000,
+    "display": "199.000đ",
     "unit": "cuốn",
     "min": 20,
     "limit": "Tối thiểu 20 cuốn",
     "tagline": "A book of memories, written by us.",
     "description": "Một cuốn kỷ yếu như tạp chí riêng của lớp: chân dung, đồ án, câu lạc bộ và những ngày cùng trưởng thành.",
     "items": [
-      "Chân dung và giới thiệu từng thành viên",
-      "Câu chuyện ngành học, hậu trường và ảnh tập thể",
-      "Trang lưu bút, chữ ký và lời nhắn",
-      "Mã QR dẫn tới album kỷ niệm số"
+      "Trang giới thiệu tập thể và dấu ấn riêng của lớp",
+      "Danh sách, chân dung và thông tin các thành viên",
+      "Lời nhắn, lời chúc và những chia sẻ từ thầy cô",
+      "Trang cá nhân hóa dành riêng cho từng thành viên",
+      "Album ảnh tập thể, hoạt động và khoảnh khắc đáng nhớ"
     ],
     "delivery": "Ấn phẩm được thiết kế theo bản sắc tập thể; quy cách in và lịch bàn giao được thống nhất khi tư vấn."
-  },
-  {
-    "id": "storytelling",
-    "name": "US Storytelling",
-    "category": "storytelling",
-    "label": "Ảnh & phim kể chuyện",
-    "price": 3490000,
-    "display": "3.490.000đ",
-    "unit": "nhóm",
-    "min": 1,
-    "limit": "Tối đa 10 người / nhóm",
-    "tagline": "Not just how we looked, but how we lived.",
-    "description": "Ghi lại tương tác tự nhiên, lời kể và những góc quen thuộc trong những ngày cuối ở giảng đường.",
-    "items": [
-      "Chụp ảnh tại địa điểm quen thuộc của nhóm",
-      "Phỏng vấn ngắn về thời sinh viên",
-      "Phim storytelling khoảng 1–2 phút",
-      "Album ảnh đã hậu kỳ"
-    ],
-    "delivery": "Album ảnh và phim ngắn; cùng lên câu hỏi, địa điểm và lịch ghi hình trước buổi chụp."
-  },
-  {
-    "id": "last-walk",
-    "name": "US Last Walk",
-    "category": "experiences",
-    "label": "Hành trình trong trường",
-    "price": 1690000,
-    "display": "1.690.000đ",
-    "unit": "nhóm",
-    "min": 1,
-    "limit": "Tối đa 6 người / nhóm",
-    "tagline": "One last walk through the places we called ours.",
-    "description": "Đi qua thư viện, giảng đường, phòng lab và những nơi đã chứng kiến hành trình đại học của nhóm bạn.",
-    "items": [
-      "Tối đa 3 địa điểm trong trường",
-      "Lịch trình riêng theo khoa và ngành học",
-      "20 ảnh đã chỉnh sửa",
-      "Bản đồ kỷ niệm kỹ thuật số"
-    ],
-    "delivery": "20 ảnh hậu kỳ và bản đồ lưu dấu những địa điểm có ý nghĩa với nhóm."
   },
   {
     "id": "portrait",
@@ -68,56 +50,37 @@
     "display": "399.000đ",
     "unit": "người",
     "min": 1,
-    "limit": "Một concept / người",
+    "limit": "Hai concept / người",
     "tagline": "A portrait of who you were before you left.",
-    "description": "Một bộ chân dung cho cá tính, ngành học và dấu ấn riêng của bạn trước khi rời giảng đường.",
+    "description": "Một bộ chân dung lưu giữ cá tính, phong cách và dấu ấn riêng của bạn trước khi rời giảng đường.",
     "items": [
-      "Buổi chụp cá nhân khoảng 30 phút",
-      "Một concept trang phục tự chọn",
-      "8 ảnh đã hậu kỳ",
-      "Một ảnh in 13 × 18 cm"
+      "Buổi chụp chân dung cá nhân tối đa 120 phút",
+      "Hai concept trang phục tự chọn",
+      "Tư vấn phong cách và hướng dẫn tạo dáng",
+      "20 ảnh đã hậu kỳ chuyên nghiệp",
+      "2 ảnh in kích thước 13 × 18 cm"
     ],
-    "delivery": "8 ảnh hậu kỳ và một ảnh in; trao đổi trang phục và tinh thần bộ ảnh trước buổi chụp."
+    "delivery": "20 ảnh hậu kỳ và 2 ảnh in; trao đổi trang phục, phong cách và tinh thần bộ ảnh trước buổi chụp."
   },
   {
-    "id": "memory-box",
-    "name": "US Memory Box",
-    "category": "keepsakes",
-    "label": "Hộp ký ức",
-    "price": 249000,
-    "display": "249.000đ",
-    "unit": "hộp",
+    "id": "family",
+    "name": "US Family",
+    "category": "photography",
+    "label": "Những người luôn đồng hành",
+    "price": 499000,
+    "display": "499.000đ",
+    "unit": "gia đình",
     "min": 1,
-    "limit": "Hộp cá nhân theo tên lớp",
-    "tagline": "A little box full of our time together.",
-    "description": "Cất những điều nhỏ bé của thời sinh viên vào một chiếc hộp: ảnh, lời nhắn và kỷ niệm của chúng mình.",
+    "limit": "Tối đa 5 thành viên",
+    "tagline": "Your milestone, their pride.",
+    "description": "Ghi lại những khoảnh khắc tự hào trong ngày lễ tốt nghiệp bên cha mẹ và người thân — những người đã luôn đồng hành cùng bạn suốt hành trình đại học.",
     "items": [
-      "Hộp lưu niệm theo tên lớp",
-      "Bộ ảnh mini của tập thể",
-      "Thiệp viết tay, sticker và postcard",
-      "Thẻ lưu câu nói hoặc kỷ niệm riêng"
+      "Chụp ảnh gia đình trực tiếp trong ngày lễ tốt nghiệp (30–45 phút)",
+      "Lưu giữ khoảnh khắc trao hoa, ôm chúc mừng và chân dung cùng người thân",
+      "10 ảnh đã hậu kỳ chuyên nghiệp",
+      "Một ảnh in kích thước 20 × 30 cm"
     ],
-    "delivery": "Hộp lưu niệm cá nhân hóa; số lượng ảnh và quy cách được xác nhận trước khi thực hiện."
-  },
-  {
-    "id": "voices",
-    "name": "US Voices",
-    "category": "storytelling",
-    "label": "Lời nhắn & âm thanh",
-    "price": 1490000,
-    "display": "1.490.000đ",
-    "unit": "lớp",
-    "min": 1,
-    "limit": "Tối đa 30 người / lớp",
-    "tagline": "Someday, we will want to hear these voices again.",
-    "description": "Những lời nhắn hôm nay dành cho chúng ta của mười năm sau, được kể bằng chính giọng nói của mỗi người.",
-    "items": [
-      "Thu âm lời nhắn của các thành viên",
-      "Câu hỏi gợi mở về kỷ niệm đại học",
-      "Biên tập audio khoảng 3–5 phút",
-      "Mã QR có thể ghép vào US Classbook"
-    ],
-    "delivery": "Audio tổng hợp và mã QR; thống nhất nội dung và cách chia sẻ với tập thể."
+    "delivery": "10 ảnh hậu kỳ và một ảnh in 20 × 30 cm; thống nhất trước khung giờ lễ tốt nghiệp, địa điểm hẹn tại trường và các góc chụp cùng gia đình."
   },
   {
     "id": "camera-hiring",
@@ -144,8 +107,8 @@
     "name": "US Next Chapter",
     "category": "photography",
     "label": "Bước vào hành trình mới",
-    "price": 499000,
-    "display": "499.000đ",
+    "price": 299000,
+    "display": "299.000đ",
     "unit": "người",
     "min": 1,
     "limit": "Chân dung nghề nghiệp",

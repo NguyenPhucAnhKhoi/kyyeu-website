@@ -1,0 +1,147 @@
+{{- $page := . -}}
+{{- $serviceId := .Params.service_id -}}
+{{- $service := dict -}}
+{{- $serviceIndex := 0 -}}
+{{- range $i, $item := site.Data.us_services -}}
+  {{- if eq $item.id $serviceId -}}
+    {{- $service = $item -}}
+    {{- $serviceIndex = add $i 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- with $service -}}
+<p class="us-detail-back"><a class="us-detail-back-btn" href="{{ "services/" | relURL }}"><span class="us-back-icon" aria-hidden="true"><svg class="us-arrow us-arrow--left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quay lại tất cả dịch vụ</span></a></p>
+
+<article class="us-service-detail-main">
+  <p class="us-eyebrow">CHI TIẾT DỊCH VỤ {{ printf "%02d" $serviceIndex }}</p>
+  <h1 id="us-page-title" class="us-detail-title">{{ .name }}<br><span>{{ $page.Params.subtitle | default .label }}.</span></h1>
+
+  <div class="us-detail-meta-bar">
+    <div class="us-detail-price-pill"><strong>{{ .display }}</strong> <span>/ {{ .unit }}{{ with .limit }} · {{ . }}{{ end }}</span></div>
+    <a class="us-text-link" href="{{ "advise/" | relURL }}?goi={{ .id }}">Tư vấn riêng cho gói này {{ partial "us/arrow.html" "up-right" }}</a>
+  </div>
+
+  <div class="us-detail-story-row">
+    <div class="us-detail-story-col">
+      {{ with $page.Content }}
+      <div class="us-detail-story">{{ . }}</div>
+      {{ else }}
+      <p class="us-detail-desc">{{ .description }}</p>
+      {{ end }}
+      <p class="us-detail-tagline">“{{ .tagline }}”</p>
+    </div>
+
+    {{- $mediaPrefix := $page.Params.media_prefix | default "Thước phim minh họa" -}}
+    {{- $mediaTitle := $page.Params.media_title -}}
+    {{- $isImageMedia := eq ($page.Params.media_type | default "video") "image" -}}
+    <figure class="us-detail-media" aria-label="{{ with $mediaTitle }}{{ . }}{{ else }}{{ $mediaPrefix }} {{ $service.name }}{{ end }}">
+      <figcaption class="us-detail-video-title"><span class="us-video-title-dot" aria-hidden="true"></span><span>{{ with $mediaTitle }}{{ . }}{{ else }}{{ $mediaPrefix }}<span class="us-video-title-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><strong>{{ $service.name }}</strong>{{ with $page.Params.media_suffix }} {{ . }}{{ end }}{{ end }}</span></figcaption>
+      {{ with $page.Params.demo_images }}
+      <div class="us-detail-image-grid{{ if eq $service.id "portrait" }} is-portrait{{ end }}{{ with $page.Params.demo_images_layout }} is-{{ . }}{{ end }}">
+        {{ range $i, $img := . }}
+        <div class="us-detail-image-card">
+          <img src="{{ $img.src | relURL }}" alt="{{ $img.alt | default (printf "%s — Ảnh %d" $service.name (add $i 1)) }}" loading="lazy">
+          {{ with $img.label }}<span class="us-detail-image-tag">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}{{ with $page.Params.demo_image }}
+      <div class="us-detail-video-frame">
+        <img src="{{ . | relURL }}" alt="{{ $mediaPrefix }} {{ $service.name }}" loading="lazy">
+      </div>
+      {{ else }}{{ with $page.Params.demo_video }}
+      <div class="us-detail-video-frame" data-us-video-player>
+        <video controls playsinline preload="metadata" src="{{ . | relURL }}"{{ with $page.Params.demo_poster }} poster="{{ . | relURL }}"{{ end }}></video>
+        <button type="button" class="us-video-cover" data-us-video-play aria-label="Phát video highlight {{ $service.name }}">
+          <span class="us-video-cover-kicker">{{ $page.Params.demo_badge | default "VIDEO HIGHLIGHT DEMO" }}</span>
+          <span class="us-video-cover-play" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" focusable="false"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+          <span class="us-video-cover-meta"><strong>{{ $service.name }}</strong><span>{{ $page.Params.subtitle | default $service.label }} · Nhấn để xem</span></span>
+        </button>
+      </div>
+      {{ else }}
+      <div class="us-detail-video-placeholder" role="img" aria-label="Khung chờ {{ $mediaPrefix }} {{ $service.name }}">
+        <span class="us-video-play-badge{{ if $isImageMedia }} us-media-image-badge{{ end }}" aria-hidden="true">{{ if $isImageMedia }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>{{ else }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" focusable="false"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>{{ end }}</span>
+        <strong>{{ if $isImageMedia }}ẢNH MINH HỌA{{ else }}VIDEO DEMO{{ end }}</strong>
+        <span>{{ $service.name }} · Đang cập nhật</span>
+      </div>
+      {{ end }}{{ end }}{{ end }}
+    </figure>
+    {{ with $page.Params.demo_iframe }}
+    <figure class="us-detail-media" aria-label="{{ $page.Params.demo_iframe_title | default "Bản xem thử Profile Card kỹ thuật số" }} {{ $service.name }}">
+      <figcaption class="us-detail-video-title"><span class="us-video-title-dot" aria-hidden="true"></span><span>{{ $page.Params.demo_iframe_title | default "Bản xem thử Profile Card kỹ thuật số" }}<span class="us-video-title-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><strong>{{ $service.name }}</strong></span></figcaption>
+      <div class="us-detail-web-frame">
+        <iframe src="{{ . | relURL }}" title="{{ $page.Params.demo_iframe_title | default "Bản xem thử Profile Card kỹ thuật số" }} {{ $service.name }}" scrolling="no" data-us-auto-height loading="lazy"></iframe>
+      </div>
+    </figure>
+    {{ end }}
+    {{ with $page.Params.concept_gallery }}
+    <figure class="us-detail-media us-detail-concept-gallery" aria-label="{{ $page.Params.concept_gallery_title | default "Một số ảnh minh họa cho concept tự chọn" }} {{ $service.name }}">
+      <figcaption class="us-detail-video-title"><span class="us-video-title-dot" aria-hidden="true"></span><span>{{ $page.Params.concept_gallery_title | default "Một số ảnh minh họa cho concept tự chọn" }}<span class="us-video-title-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><strong>{{ $service.name }}</strong></span></figcaption>
+      <div class="us-detail-image-grid is-{{ $page.Params.concept_gallery_layout | default "landscape" }}">
+        {{ range $i, $img := . }}
+        <div class="us-detail-image-card">
+          <img src="{{ $img.src | relURL }}" alt="{{ $img.alt | default (printf "%s — Concept tự chọn %d" $service.name (add $i 1)) }}" loading="lazy">
+          {{ with $img.label }}<span class="us-detail-image-tag">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </figure>
+    {{ end }}
+  </div>
+
+  <div class="us-detail-block">
+    <h3>Hạng mục bao gồm</h3>
+    <ul class="us-detail-items">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+
+  {{ with .delivery }}
+  <div class="us-detail-delivery">
+    <h3>Quy trình &amp; sản phẩm bàn giao</h3>
+    <p>{{ . }}</p>
+  </div>
+  {{ end }}
+</article>
+
+<aside class="us-detail-dock" aria-label="Thao tác giỏ hàng">
+  <div class="us-detail-dock-form" id="us-detail-dock-form">
+    <div class="us-detail-dock-top">
+      <span class="us-detail-dock-name">{{ .name }}</span>
+      <span class="us-detail-dock-total"><small>Tạm tính:</small> <strong id="us-detail-subtotal" aria-live="polite">{{ .display }}</strong></span>
+    </div>
+    <div class="us-detail-dock-controls">
+      <div class="us-detail-stepper" role="group" aria-label="Số lượng ({{ .unit }})">
+        <button type="button" class="us-stepper-btn" data-qty-step="-1" aria-label="Giảm số lượng">−</button>
+        <input id="us-detail-qty" type="number" min="{{ .min }}" max="99" step="1" value="{{ .min }}" data-unit-price="{{ .price }}" aria-label="Số lượng ({{ .unit }})">
+        <button type="button" class="us-stepper-btn" data-qty-step="1" aria-label="Tăng số lượng">+</button>
+      </div>
+      <button type="button" class="us-button{{ if eq .id "storytelling" }} us-button-red{{ end }} us-detail-dock-btn" id="us-detail-add" data-add-service="{{ .id }}" data-qty-input="us-detail-qty">Thêm vào giỏ hàng <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></button>
+    </div>
+  </div>
+  <div class="us-detail-cart-loading" id="us-detail-cart-loading" role="status"></div>
+  <a class="us-button us-detail-dock-btn" id="us-detail-cart-confirmation" href="{{ "payment/" | relURL }}" hidden>Xem giỏ hàng <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
+</aside>
+
+<section class="us-detail-others">
+  <div class="us-page-heading">
+    <div>
+      <p class="us-eyebrow">KHÁM PHÁ THÊM</p>
+      <h2>Các gói dịch vụ <span>khác của US.</span></h2>
+    </div>
+    <p>Bạn có thể kết hợp nhiều dịch vụ vào cùng một bộ sưu tập cho lớp hoặc nhóm bạn.</p>
+  </div>
+  <div class="us-detail-other-grid">
+    {{ range $i, $other := site.Data.us_services }}
+      {{ if ne $other.id $serviceId }}
+      <a class="us-detail-other-card" href="{{ printf "services/%s/" $other.id | relURL }}">
+        <p class="us-eyebrow">{{ printf "%02d" (add $i 1) }} / {{ $other.label }}</p>
+        <h3>{{ $other.name }}</h3>
+        <p>{{ $other.description }}</p>
+        <div class="us-detail-other-foot">
+          <strong>{{ $other.display }} <small>/ {{ $other.unit }}</small></strong>
+          <span class="us-other-more-btn"><span>Xem thêm</span><span class="us-other-more-icon" aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></span>
+        </div>
+      </a>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

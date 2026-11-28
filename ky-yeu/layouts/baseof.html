@@ -8,16 +8,36 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — US Studio{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}US Studio — Một thời là chúng ta. Ảnh, phim, yearbook và ký ức dành cho sinh viên đại học.{{ end }}">
   <link rel="icon" href="{{ "images/us-favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}?v=purple-20261109">
-  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=purple-20261109">
-  <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}?v=purple-20261109">
-  <script src="{{ "js/us-site.js" | relURL }}" defer></script>
+  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}?v=readable-20261128-2">
+  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=readable-20261128-12">
+  <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}?v=readable-20261128-5">
+  <script src="{{ "js/us-site.js" | relURL }}?v=readable-20261128-3" defer></script>
   <script id="us-service-catalog" type="application/json">{{ site.Data.us_services | jsonify | safeJS }}</script>
-  <script src="{{ "js/us-collection.js" | relURL }}" defer></script>
+  <script src="{{ "js/us-collection.js" | relURL }}?v=readable-20261127-7" defer></script>
 </head>
 {{ else }}{{ partial "head.html" . }}{{ end }}
 <body{{ if $us }} class="us-site"{{ end }}>
 {{ if $us }}<a class="us-skip" href="#us-main">Đến nội dung chính</a>{{ else }}{{ partial "preloader.html" . }}{{ partial "header.html" . }}{{ end }}
 {{ block "main" . }}{{ end }}
-{{ if $us }}{{ partial "us/footer.html" . }}{{ else }}{{ partial "footer.html" . }}{{ end }}
+{{ if $us }}
+  {{ partial "us/footer.html" . }}
+  <div class="us-floating-cart-area">
+    <a class="us-floating-cart" id="us-floating-cart" href="{{ "payment/" | relURL }}" aria-label="Giỏ hàng" title="Bấm để mở giỏ hàng, kéo để di chuyển" draggable="false">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="31" height="31" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="us-cart-basket-light" x2="0%" y2="100%">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#dfbdff"/>
+          </linearGradient>
+        </defs>
+        <path d="M4.25 6.25h2.1c.96 0 1.79.67 2 1.61l2.82 12.41a1.9 1.9 0 0 0 1.85 1.48h10.14" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M8.5 9.1h18.1c.9 0 1.54.86 1.28 1.72l-1.95 6.45a2.35 2.35 0 0 1-2.25 1.67H10.55L8.5 9.1Z" fill="url(#us-cart-basket-light)"/>
+        <path d="m14 12.6.6 2.8m4-2.8v2.8m4.6-2.8-.6 2.8" stroke="#693398" stroke-width="1.55" stroke-linecap="round"/>
+        <circle cx="13.6" cy="25.7" r="1.9" fill="currentColor"/>
+        <circle cx="22.65" cy="25.7" r="1.9" fill="currentColor"/>
+      </svg>
+      <span class="us-cart-badge" id="us-floating-cart-badge" hidden>0</span>
+    </a>
+  </div>
+{{ else }}{{ partial "footer.html" . }}{{ end }}
 </body></html>

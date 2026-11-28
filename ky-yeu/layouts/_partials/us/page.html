@@ -1,10 +1,12 @@
-<div class="us-home us-subpage">
+<div class="us-home us-subpage{{ if eq .Params.view "service-detail" }} us-service-detail-page{{ end }}">
   <div class="us-dark">
     {{ partial "us/header.html" . }}
+    {{ if ne .Params.view "service-detail" }}
     <section class="us-page-hero us-container" aria-labelledby="us-page-title">
       <div><p class="us-breadcrumb"><a href="{{ site.Home.RelPermalink }}">Trang chủ</a><span>/</span>{{ .Title }}</p><p class="us-eyebrow">{{ .Params.eyebrow }}</p><h1 id="us-page-title">{{ .Params.headline }}<br><span>{{ .Params.highlight }}</span></h1><p class="us-lead">{{ .Params.intro }}</p></div>
       <div class="us-page-symbol" aria-hidden="true"><span>{{ partial "us/symbol.html" "asterisk" }}</span><small>MADE OF<br>MEMORIES.</small></div>
     </section>
+    {{ end }}
   </div>
   <main id="us-main" class="us-container us-page-content">
     {{ partial (printf "us/pages/%s.html" .Params.view) . }}
