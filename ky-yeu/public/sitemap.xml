@@ -45,17 +45,39 @@
   </url><url>
     <loc>/payment/</loc>
   </url><url>
+    <loc>/concept/concept-08/</loc>
+  </url><url>
     <loc>/categories/</loc>
   </url><url>
     <loc>/about/</loc>
   </url><url>
     <loc>/blog/post-3/</loc>
   </url><url>
+    <loc>/concept/</loc>
+  </url><url>
+    <loc>/concept/concept-09/</loc>
+  </url><url>
     <loc>/services/</loc>
+  </url><url>
+    <loc>/orders/</loc>
+  </url><url>
+    <loc>/concept/concept-10/</loc>
+  </url><url>
+    <loc>/concept/concept-07/</loc>
+  </url><url>
+    <loc>/concept/concept-02/</loc>
   </url><url>
     <loc>/contact/</loc>
   </url><url>
+    <loc>/concept/concept-05/</loc>
+  </url><url>
+    <loc>/concept/concept-04/</loc>
+  </url><url>
+    <loc>/concept/concept-06/</loc>
+  </url><url>
     <loc>/tags/</loc>
+  </url><url>
+    <loc>/concept/concept-03/</loc>
   </url><url>
     <loc>/advise/</loc>
   </url><url>
@@ -72,6 +94,8 @@
     <loc>/services/portrait/</loc>
   </url><url>
     <loc>/services/storytelling/</loc>
+  </url><url>
+    <loc>/concept/concept-01/</loc>
   </url><url>
     <loc>/blog/post-2/</loc>
   </url>

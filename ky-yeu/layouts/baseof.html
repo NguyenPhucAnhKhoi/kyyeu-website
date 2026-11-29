@@ -8,12 +8,12 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — US Studio{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}US Studio — Một thời là chúng ta. Ảnh, phim, yearbook và ký ức dành cho sinh viên đại học.{{ end }}">
   <link rel="icon" href="{{ "images/us-favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}?v=readable-20261128-2">
-  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=readable-20261128-12">
+  <link rel="stylesheet" href="{{ "css/us-home.css" | relURL }}?v=readable-20261129-3">
+  <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=readable-20261129-41">
   <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}?v=readable-20261128-5">
-  <script src="{{ "js/us-site.js" | relURL }}?v=readable-20261128-3" defer></script>
+  <script src="{{ "js/us-site.js" | relURL }}?v=readable-20261129-10" defer></script>
   <script id="us-service-catalog" type="application/json">{{ site.Data.us_services | jsonify | safeJS }}</script>
-  <script src="{{ "js/us-collection.js" | relURL }}?v=readable-20261127-7" defer></script>
+  <script src="{{ "js/us-collection.js" | relURL }}?v=readable-20261129-29" defer></script>
 </head>
 {{ else }}{{ partial "head.html" . }}{{ end }}
 <body{{ if $us }} class="us-site"{{ end }}>

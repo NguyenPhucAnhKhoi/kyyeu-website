@@ -1,4 +1,4 @@
-/* One shared responsive layer for the homepage and all US Studo pages. */
+/* One shared responsive layer for the homepage and all US Studio pages. */
 @media (max-width: 1150px) {
   .us-site .us-ticker > div,
   .us-site .us-ticker-group {

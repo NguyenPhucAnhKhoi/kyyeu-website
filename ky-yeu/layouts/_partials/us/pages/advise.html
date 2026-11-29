@@ -1,2 +1,161 @@
-<div class="us-advice-layout"><section class="us-advice-copy"><p class="us-eyebrow">MỘT VÀI ĐIỀU ĐẦU TIÊN</p><h2>Lớp bạn có<br>ý tưởng <span>gì chưa?</span></h2><p>Không sao nếu câu trả lời là “chưa”. Bắt đầu từ một màu sắc, một địa điểm, hoặc đơn giản là muốn có một ngày thật vui bên nhau.</p><ol class="us-number-list"><li>Thông tin lớp và ngày dự kiến.</li><li>Concept và dịch vụ bạn quan tâm.</li><li>Tạo nội dung để gửi US qua kênh liên hệ.</li></ol><div class="us-info-note">Đây là form demo đồ án: hãy dùng thông tin giả lập. Bản nháp chỉ lưu trên trình duyệt này, chưa gửi đến studio hoặc xác nhận đặt lịch.</div></section>
-<form class="us-booking-form" id="us-booking-form"><div class="us-form-grid"><div class="us-field"><label for="us-name">Tên của bạn *</label><input id="us-name" name="name" autocomplete="name" required maxlength="100" placeholder="US nên gọi bạn là…"></div><div class="us-field"><label for="us-phone">Số điện thoại *</label><input id="us-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="09xx xxx xxx"></div><div class="us-field us-full"><label for="us-class">Khoa / Lớp / Trường *</label><input id="us-class" name="classroom" required maxlength="180" placeholder="Ví dụ: K22 — Công nghệ thông tin — Đại học…"></div><div class="us-field"><label for="us-size">Số thành viên dự kiến</label><input id="us-size" name="size" type="number" inputmode="numeric" min="1" max="1000" placeholder="Ví dụ: 40"></div><div class="us-field"><label for="us-date">Ngày chụp dự kiến</label><input id="us-date" name="date" type="date"></div><div class="us-field"><label for="us-package">Dịch vụ quan tâm</label><select id="us-package" name="package"><option value="">Cần tư vấn thêm</option>{{ range site.Data.us_services }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}</select></div><div class="us-field"><label for="us-concept">Chủ đề yêu thích</label><select id="us-concept" name="concept"><option value="">Chưa chọn chủ đề</option><option value="trong-veo">Campus, Our Way</option><option value="thanh-lich">Faces of US</option><option value="hoai-niem">The Last Semester</option><option value="ruc-ro">Between the Frames</option></select></div><div class="us-field us-full"><label for="us-message">Kể thêm cho US nghe</label><textarea id="us-message" name="message" rows="4" maxlength="2000" placeholder="Ngân sách dự kiến, địa điểm, điều lớp mình muốn thử…"></textarea></div></div><p class="us-form-help">* Thông tin cần có để tạo nội dung yêu cầu.</p><div class="us-form-actions"><button class="us-button" type="submit">Tạo nội dung tư vấn <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></button><button class="us-small-button" type="button" id="us-clear-draft">Xóa bản nháp</button></div><p class="us-draft-status" id="us-draft-status" role="status"></p><section class="us-summary" id="us-summary" aria-labelledby="us-summary-title" hidden><h3 id="us-summary-title">Nội dung gửi US</h3><pre id="us-request-text"></pre><div class="us-form-actions"><button class="us-button" type="button" id="us-copy-request">Sao chép nội dung</button><button class="us-small-button" type="button" id="us-download-request">Tải file .txt {{ partial "us/arrow.html" "down" }}</button></div><p class="us-form-help">Bạn hãy chuyển nội dung qua kênh liên hệ chính thức của US. Chưa có thông tin nào được gửi tự động.</p></section></form></div>
+<section class="us-advise-shell" aria-label="Tư vấn dịch vụ US Studio">
+  <div class="us-advise-main">
+    <div class="us-contact-intro">
+      <p class="us-eyebrow">MỘT VÀI ĐIỀU ĐẦU TIÊN</p>
+      <h2>Lớp bạn có<br>ý tưởng <span>gì chưa?</span></h2>
+      <p class="us-contact-lead">Không sao nếu câu trả lời là “chưa”. Bắt đầu từ một gam màu, một địa điểm quen thuộc hay đơn giản là mong muốn có một ngày thật vui bên nhau — US Studio sẽ cùng bạn dựng trọn kế hoạch.</p>
+    </div>
+
+    <ol class="us-advise-steps">
+      <li>
+        <span class="us-advise-step-num" aria-hidden="true">01</span>
+        <div>
+          <strong>Thông tin lớp &amp; thời gian</strong>
+          <p>Chia sẻ sĩ số dự kiến, khoa/trường và ngày chụp mong muốn để US sắp xếp ekip phù hợp.</p>
+        </div>
+      </li>
+      <li>
+        <span class="us-advise-step-num" aria-hidden="true">02</span>
+        <div>
+          <strong>Chọn dịch vụ &amp; chủ đề</strong>
+          <p>Chọn gói bạn quan tâm cùng concept yêu thích — có thể kết hợp nhiều dịch vụ cho cả lớp.</p>
+        </div>
+      </li>
+      <li>
+        <span class="us-advise-step-num" aria-hidden="true">03</span>
+        <div>
+          <strong>Tạo bản tóm tắt gửi US</strong>
+          <p>Xuất nhanh nội dung yêu cầu chuẩn để gửi qua Zalo/Hotline hoặc tải file chia sẻ với lớp.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="us-advise-support">
+      <div class="us-advise-support-head">
+        <span class="us-contact-tile-kicker">HỖ TRỢ TRỰC TIẾP</span>
+        <strong>Cần trao đổi nhanh với đội ngũ US Studio?</strong>
+      </div>
+      <div class="us-contact-pills">
+        <span class="us-contact-pill is-static">Hotline / Zalo: {{ site.Params.us_phone | default "0813 162 631" }}</span>
+        <span class="us-contact-pill is-static">{{ site.Params.us_email | default "us-studio@gmail.com" }}</span>
+        <a href="{{ "concept/" | relURL }}" class="us-contact-pill">Xem 10 chủ đề ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <aside class="us-cart-panel us-advise-panel" aria-label="Form tạo yêu cầu tư vấn">
+    <div class="us-cart-panel-head">
+      <div>
+        <p class="us-cart-panel-kicker">US STUDIO · CONSULTATION</p>
+        <h3>Lên kế hoạch cùng US</h3>
+      </div>
+      <span class="us-cart-panel-avatar" aria-hidden="true">US<span>.</span></span>
+    </div>
+
+    <form class="us-cart-form" id="us-booking-form">
+      <div class="us-pay-grid-2">
+        <div class="us-pay-field">
+          <label for="us-name">Tên của bạn *</label>
+          <input id="us-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nguyễn Phúc Anh Khôi">
+        </div>
+        <div class="us-pay-field">
+          <label for="us-phone">Số điện thoại / Zalo *</label>
+          <input id="us-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="09xx xxx xxx">
+        </div>
+      </div>
+
+      <div class="us-pay-field">
+        <label for="us-email">Email nhận phản hồi *</label>
+        <input id="us-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="example@gmail.com">
+      </div>
+
+      <div class="us-pay-field">
+        <label for="us-class">Khoa / Lớp / Trường *</label>
+        <input id="us-class" name="classroom" type="text" required maxlength="180" placeholder="VD: K22 — Khoa CNTT — ĐH Khoa học Tự nhiên">
+      </div>
+
+      <div class="us-pay-grid-2">
+        <div class="us-pay-field">
+          <label for="us-size">Số thành viên dự kiến</label>
+          <input id="us-size" name="size" type="number" inputmode="numeric" min="1" max="1000" placeholder="VD: 40">
+        </div>
+        <div class="us-pay-field">
+          <label for="us-advise-date-display">Ngày chụp dự kiến</label>
+          <div class="us-date-picker" id="us-advise-date-picker">
+            <div class="us-date-input-wrap">
+              <svg class="us-date-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input id="us-advise-date-display" type="text" autocomplete="off" inputmode="none" aria-haspopup="dialog" aria-expanded="false" aria-controls="us-advise-date-popover" placeholder="Chọn ngày (dd/mm/yyyy)">
+              <button type="button" class="us-date-toggle" id="us-advise-date-toggle" aria-label="Mở lịch chọn ngày">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </button>
+            </div>
+            <input type="hidden" id="us-date" name="date" value="">
+            <div id="us-advise-date-popover" class="us-date-popover us-date-popover--right" role="dialog" aria-label="Chọn ngày chụp dự kiến" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="us-pay-grid-2">
+        <div class="us-pay-field">
+          <span class="us-pay-label">Dịch vụ quan tâm</span>
+          <div class="us-cselect" data-cselect="package">
+            <button type="button" class="us-cselect-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="us-cselect-val">Cần tư vấn thêm</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+            <input type="hidden" id="us-package" name="package" value="">
+            <div class="us-cselect-menu" role="listbox" aria-label="Dịch vụ quan tâm" hidden>
+              <button type="button" class="us-cselect-opt is-selected" role="option" aria-selected="true" data-value="">Cần tư vấn thêm</button>
+              {{ range site.Data.us_services }}
+              <button type="button" class="us-cselect-opt" role="option" aria-selected="false" data-value="{{ .id }}">{{ .name }}</button>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+        <div class="us-pay-field">
+          <span class="us-pay-label">Chủ đề yêu thích</span>
+          <div class="us-cselect" data-cselect="concept">
+            <button type="button" class="us-cselect-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="us-cselect-val">Chưa chọn chủ đề</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+            <input type="hidden" id="us-concept" name="concept" value="">
+            <div class="us-cselect-menu" role="listbox" aria-label="Chủ đề yêu thích" hidden>
+              <button type="button" class="us-cselect-opt is-selected" role="option" aria-selected="true" data-value="">Chưa chọn chủ đề</button>
+              {{ range $num := slice "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" }}
+              {{ $cp := site.GetPage (printf "/concept/concept-%s" $num) }}
+              <button type="button" class="us-cselect-opt" role="option" aria-selected="false" data-value="concept-{{ $num }}">{{ if $cp }}{{ $cp.Title }}{{ else }}Concept {{ $num }}{{ end }}</button>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="us-pay-field">
+        <label for="us-message">Kể thêm cho US nghe</label>
+        <textarea id="us-message" name="message" rows="4" maxlength="2000" placeholder="Ngân sách dự kiến, địa điểm mong muốn hoặc ý tưởng riêng của lớp…"></textarea>
+      </div>
+
+      <div class="us-advise-actions">
+        <button class="us-pay-submit us-contact-submit" type="submit">
+          <span>Tạo nội dung tư vấn</span>
+          <svg class="us-arrow us-arrow--up-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="us-advise-clear-btn" type="button" id="us-clear-draft">Xóa bản nháp</button>
+      </div>
+
+      <p class="us-advise-status" id="us-draft-status" role="status"></p>
+
+      <section class="us-advise-summary" id="us-summary" aria-labelledby="us-summary-title" hidden>
+        <span class="us-pay-result-badge">✓ ĐÃ TẠO NỘI DUNG TƯ VẤN</span>
+        <h4 id="us-summary-title">Nội dung gửi US Studio</h4>
+        <pre id="us-request-text"></pre>
+        <div class="us-advise-summary-actions">
+          <button class="us-qr-open-btn" type="button" id="us-copy-request">Sao chép nội dung</button>
+          <button class="us-advise-clear-btn" type="button" id="us-download-request">Tải file .txt ↓</button>
+        </div>
+        <p class="us-advise-summary-note">US Studio sẽ gửi phản hồi tư vấn chi tiết qua email của bạn, hoặc bạn có thể gửi nhanh qua Zalo/Hotline <strong>{{ site.Params.us_phone | default "0813 162 631" }}</strong>.</p>
+      </section>
+    </form>
+  </aside>
+</section>

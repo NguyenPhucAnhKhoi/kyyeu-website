@@ -42,6 +42,12 @@
       color: #f1f5f9;
       overflow: hidden;
     }
+    img {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    img::selection { background: transparent; }
 
     .bg-grid-pattern {
       background-image:

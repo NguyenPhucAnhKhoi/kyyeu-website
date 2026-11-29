@@ -1,0 +1,77 @@
+<section class="us-orders-shell" aria-label="Lịch sử mua hàng US Studio">
+  <div class="us-orders-top">
+    <div>
+      <p class="us-eyebrow">ĐƠN HÀNG CỦA BẠN</p>
+      <h2>Lịch sử <span>đã thanh toán.</span></h2>
+      <p id="us-orders-count" class="us-cart-sub">Đang tải lịch sử đơn hàng…</p>
+    </div>
+    <div class="us-orders-top-actions">
+      <a class="us-orders-browse-btn" href="{{ "services/" | relURL }}">Xem dịch vụ {{ partial "us/arrow.html" "right" }}</a>
+      <button type="button" class="us-cart-clear-btn" id="us-orders-clear" hidden>Xóa lịch sử</button>
+    </div>
+  </div>
+
+  <div id="us-orders-list" class="us-orders-list"></div>
+
+  <div id="us-orders-empty" class="us-cart-empty" hidden>
+    <div class="us-cart-empty-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+    </div>
+    <h3>Chưa có đơn hàng nào</h3>
+    <p>Các đơn dịch vụ sau khi thanh toán thành công sẽ tự động được lưu tại đây để bạn tiện theo dõi.</p>
+    <a class="us-button" href="{{ "services/" | relURL }}">Khám phá dịch vụ <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
+  </div>
+</section>
+
+<dialog id="us-orders-clear-dialog" class="us-confirm-dialog" aria-labelledby="us-orders-clear-title" aria-describedby="us-orders-clear-desc">
+  <div class="us-confirm-card">
+    <span class="us-confirm-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    </span>
+    <h3 id="us-orders-clear-title">Xóa toàn bộ đơn đã lưu?</h3>
+    <p id="us-orders-clear-desc">Danh sách các đơn hàng đã lưu trên trình duyệt này sẽ bị xóa và không thể hoàn tác.</p>
+    <div class="us-confirm-actions">
+      <button type="button" class="us-confirm-cancel" id="us-orders-clear-cancel">Hủy</button>
+      <button type="button" class="us-confirm-danger" id="us-orders-clear-confirm">Xóa lịch sử</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="us-order-detail-dialog" class="us-confirm-dialog us-order-detail-dialog" aria-labelledby="us-od-title">
+  <div class="us-od-card">
+    <div class="us-od-head">
+      <div>
+        <span class="us-od-kicker">US STUDIO · CHI TIẾT ĐƠN ĐẶT</span>
+        <h3 id="us-od-title">Mã đơn #US-ORDER</h3>
+      </div>
+      <button type="button" class="us-od-close" id="us-od-close" aria-label="Đóng chi tiết đơn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+
+    <div class="us-od-status-bar">
+      <span class="us-order-status">✓ Đã thanh toán</span>
+      <span id="us-od-time" class="us-order-time"></span>
+    </div>
+
+    <div class="us-od-section">
+      <h4>Thông tin khách hàng &amp; lịch hẹn</h4>
+      <div class="us-od-grid" id="us-od-info"></div>
+    </div>
+
+    <div class="us-od-section">
+      <h4>Dịch vụ đã đặt</h4>
+      <div class="us-od-items" id="us-od-items"></div>
+    </div>
+
+    <div class="us-od-total-row">
+      <span>Tổng thanh toán</span>
+      <strong id="us-od-total">0 ₫</strong>
+    </div>
+
+    <div class="us-od-actions">
+      <button type="button" class="us-order-reorder-btn" id="us-od-reorder">Đặt lại đơn này</button>
+      <button type="button" class="us-confirm-cancel" id="us-od-close-btn">Đóng</button>
+    </div>
+  </div>
+</dialog>

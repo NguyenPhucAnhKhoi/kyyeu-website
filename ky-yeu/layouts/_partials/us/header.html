@@ -6,7 +6,7 @@
     {{ $current := .RelPermalink }}
     {{ range site.Menus.main }}
     {{ $url := .URL | relURL }}
-    <a href="{{ $url }}"{{ if eq $current $url }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    <a href="{{ $url }}"{{ if or (eq $current $url) (and (ne $url "/") (hasPrefix $current $url)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
     {{ end }}
   </nav>
 </header>

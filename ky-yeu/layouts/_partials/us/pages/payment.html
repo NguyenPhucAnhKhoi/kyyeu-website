@@ -1,3 +1,308 @@
-<div class="us-payment-layout"><section><p class="us-eyebrow">YOUR MEMORIES, SELECTED BY YOU</p><h2>Bộ sưu tập<br><span>của chúng mình.</span></h2><p class="us-body-copy">Ảnh, phim, chân dung gia đình hay một cuốn sách. Kết hợp những cách lưu giữ phù hợp với câu chuyện của bạn.</p><div id="us-cart-items" aria-label="Dịch vụ đã chọn"></div><p id="us-cart-empty">Bộ sưu tập đang trống. <a class="us-text-link" href="{{ "services/" | relURL }}">Khám phá {{ len site.Data.us_services }} dịch vụ →</a></p><a class="us-text-link" href="{{ "services/" | relURL }}">Tiếp tục chọn dịch vụ →</a></section>
-<aside class="us-payment-card"><p class="us-eyebrow">DEMO BOOKING</p><h3>Cùng bắt đầu<br>một chương mới.</h3><p>Tổng giá trị tham khảo</p><strong id="us-cart-total" class="us-cart-total" aria-live="polite">0đ</strong><form id="us-demo-checkout"><div class="us-field"><label for="us-demo-size">Số thành viên dự kiến</label><input id="us-demo-size" type="number" min="1" max="1000" required placeholder="Ví dụ: 20"></div><div class="us-field"><label for="us-demo-date">Ngày dự kiến thực hiện</label><input id="us-demo-date" type="date" required></div><div class="us-field"><label for="us-demo-method">Hình thức thanh toán mô phỏng</label><select id="us-demo-method"><option>Chuyển khoản mô phỏng</option><option>Thanh toán tại studio mô phỏng</option></select></div><p><small>Không nhập thông tin ngân hàng. Không thu tiền hoặc gửi đơn đến studio.</small></p><button type="submit" class="us-button" id="us-demo-submit" disabled>Xác nhận đặt dịch vụ demo</button></form><div id="us-demo-result" role="status" hidden><h3>Your story starts here.</h3><p>Đã hoàn tất mô phỏng đặt dịch vụ. Đây không phải lịch hẹn hoặc giao dịch thật.</p></div><p id="us-cart-status" role="status"></p></aside></div>
-<section class="us-faq"><p class="us-eyebrow">RÕ RÀNG TỪ BƯỚC ĐẦU</p><h2>Mỗi dịch vụ.<br><span>Một đơn vị tính.</span></h2><details><summary>Giá được tính như thế nào?</summary><p>Classbook tính theo cuốn, tối thiểu 20 cuốn; Storytelling theo nhóm; Portrait và Next Chapter theo người; Family theo gia đình; Camera Hiring theo ngày 24 giờ. Tổng tham khảo bằng đơn giá nhân số lượng từng loại.</p></details><details><summary>Nếu nhóm vượt quy mô một gói thì sao?</summary><p>Quy mô tối đa được ghi trên từng dịch vụ. Nếu nhóm lớn hơn hoặc muốn lịch trình riêng, hãy liên hệ tư vấn để thống nhất báo giá; không mặc định một gói phục vụ mọi sĩ số.</p></details><details><summary>Đặt dịch vụ demo có giữ lịch không?</summary><p>Không. Website chỉ mô phỏng lựa chọn và tính tổng. Lịch, phạm vi công việc, đặt cọc và thời gian bàn giao cần được thống nhất riêng trước khi thực hiện.</p></details></section>
+<section class="us-cart-shell" aria-label="Giỏ hàng và đặt dịch vụ">
+  <div class="us-cart-main">
+    <div class="us-cart-topbar">
+      <a class="us-cart-back" href="{{ "services/" | relURL }}">
+        <svg class="us-arrow us-arrow--left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tiếp tục xem dịch vụ</span>
+      </a>
+    </div>
+
+    <div class="us-cart-header">
+      <div>
+        <h2>Giỏ hàng của bạn</h2>
+        <p id="us-cart-count-text" role="status">Bạn đang có 0 dịch vụ trong giỏ hàng</p>
+      </div>
+      <button type="button" id="us-cart-clear" class="us-cart-clear-btn" hidden>Xóa tất cả</button>
+    </div>
+
+    <div id="us-cart-items" class="us-cart-list" aria-label="Danh sách dịch vụ đã chọn"></div>
+
+    <div id="us-cart-empty" class="us-cart-empty-box">
+      <span class="us-cart-empty-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.6a2 2 0 0 0 2 1.4h7.8a2 2 0 0 0 1.9-1.5L21 7H6"/></svg>
+      </span>
+      <h3>Giỏ hàng đang trống</h3>
+      <p>Hãy chọn những gói dịch vụ phù hợp với lớp hoặc nhóm bạn để bắt đầu lên kế hoạch nhé.</p>
+      <a class="us-button" href="{{ "services/" | relURL }}">Khám phá {{ len site.Data.us_services }} dịch vụ <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
+    </div>
+  </div>
+
+  <aside class="us-cart-panel" aria-label="Thông tin thanh toán và đặt dịch vụ">
+    <div class="us-cart-panel-head">
+      <div>
+        <p class="us-cart-panel-kicker">US STUDIO · BOOKING</p>
+        <h3>Thông tin đặt lịch</h3>
+      </div>
+      <span class="us-cart-panel-avatar" aria-hidden="true">US<span>.</span></span>
+    </div>
+
+    <form id="us-demo-checkout" class="us-cart-form">
+      <div id="us-pay-step-1" class="us-pay-step">
+        <span class="us-pay-label">Chọn phương thức thanh toán</span>
+        <div class="us-pay-methods us-pay-methods-list" role="radiogroup" aria-label="Hình thức thanh toán">
+          <button type="button" class="us-pay-tile" data-pay-method="Chuyển khoản ngân hàng" data-pay-key="bank">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3 2 8h20L12 3Z"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>Chuyển khoản ngân hàng</strong><small>VietQR · 24/7</small></span>
+          </button>
+          <button type="button" class="us-pay-tile" data-pay-method="VN Pay" data-pay-key="vnpay">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>VN Pay</strong><small>VNPay-QR · ATM</small></span>
+          </button>
+          <button type="button" class="us-pay-tile" data-pay-method="Ví Momo" data-pay-key="momo">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.4V7.2a1.75 1.75 0 0 1 3.5 0v3.2m0-3.2a1.75 1.75 0 0 1 3.5 0v3.2"/><circle cx="17.3" cy="7.6" r="2.55"/><path d="M3.4 19.6v-3.2a1.75 1.75 0 0 1 3.5 0v3.2m0-3.2a1.75 1.75 0 0 1 3.5 0v3.2"/><circle cx="17.3" cy="16.8" r="2.55"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>Ví Momo</strong><small>Ví điện tử</small></span>
+          </button>
+          <button type="button" class="us-pay-tile" data-pay-method="Visa" data-pay-key="visa">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h5"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>Visa</strong><small>Thẻ quốc tế</small></span>
+          </button>
+          <button type="button" class="us-pay-tile" data-pay-method="Mastercard" data-pay-key="mastercard">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="14.5" cy="12" r="2.5"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>Mastercard</strong><small>Thẻ quốc tế</small></span>
+          </button>
+          <button type="button" class="us-pay-tile" data-pay-method="Paypal" data-pay-key="paypal">
+            <span class="us-pay-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M18.9 8.9c-.4 2.7-2.2 4.3-5.1 4.3h-1.6l-.8 4.9a.7.7 0 0 1-.7.6H8.5a.5.5 0 0 1-.5-.6l1.7-10.6a.9.9 0 0 1 .9-.8h4.5c2.5 0 4.1 1 3.8 2.2Z" fill="currentColor" opacity=".52"/><path d="M16.5 5.4c-.3 2.8-2.2 4.6-5.3 4.6H9.5l-.9 5.5a.8.8 0 0 1-.8.7H5.4a.5.5 0 0 1-.5-.6L6.9 3.6a.9.9 0 0 1 .9-.8h4.9c2.6 0 4.1 1.1 3.8 2.6Z" fill="currentColor"/></svg></span>
+            <span class="us-pay-tile-copy"><strong>Paypal</strong><small>Thanh toán quốc tế</small></span>
+          </button>
+        </div>
+        <input type="hidden" id="us-demo-method" value="">
+      </div>
+
+      <div id="us-pay-step-2" class="us-pay-fields-wrap" hidden>
+        <div class="us-pay-step-bar">
+          <button type="button" id="us-pay-back" class="us-pay-back-btn">
+            <svg class="us-arrow us-arrow--left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Chọn phương thức khác</span>
+          </button>
+          <span id="us-pay-selected-badge" class="us-pay-selected-badge"></span>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="bank" hidden>
+          <p class="us-pay-method-note"><strong>Chuyển khoản ngân hàng:</strong> Hệ thống sẽ tạo mã VietQR và nội dung chuyển khoản tự động theo đơn hàng của bạn.</p>
+          <div class="us-pay-field">
+            <label for="us-pay-bank-search">Ngân hàng của bạn</label>
+            <div class="us-bank-picker" id="us-bank-picker">
+              <div class="us-bank-input-wrap">
+                <svg class="us-bank-search-icon" id="us-bank-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span class="us-bank-selected-logo" id="us-bank-selected-logo" hidden><img alt=""></span>
+                <input id="us-pay-bank-search" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="us-bank-dropdown" placeholder="Gõ tên hoặc mã ngân hàng (VD: VCB, MB, Techcombank)…">
+                <button type="button" class="us-bank-clear" id="us-bank-clear" aria-label="Xóa ngân hàng đã chọn" hidden>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+              </div>
+              <input type="hidden" id="us-pay-bank" value="">
+              <div id="us-bank-dropdown" class="us-bank-dropdown" role="listbox" aria-label="Danh sách ngân hàng Việt Nam" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="vnpay" hidden>
+          <p class="us-pay-method-note"><strong>Cổng VN Pay:</strong> Chọn kênh thanh toán VN Pay mong muốn để hệ thống tạo mã thanh toán nhanh.</p>
+          <div class="us-pay-field">
+            <span class="us-pay-label">Kênh thanh toán VN Pay</span>
+            <div class="us-vnpay-choices" role="radiogroup" aria-label="Kênh thanh toán VN Pay">
+              <button type="button" class="us-vnpay-choice is-active" data-vnpay-value="VNPay-QR" aria-pressed="true">
+                <span class="us-vnpay-choice-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
+                </span>
+                <span class="us-vnpay-choice-copy">
+                  <strong>VNPay-QR</strong>
+                  <small>Ứng dụng ngân hàng</small>
+                </span>
+                <span class="us-vnpay-choice-check" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="us-vnpay-choice" data-vnpay-value="Thẻ ATM nội địa" aria-pressed="false">
+                <span class="us-vnpay-choice-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h5"/></svg>
+                </span>
+                <span class="us-vnpay-choice-copy">
+                  <strong>Thẻ ATM nội địa</strong>
+                  <small>Tài khoản ngân hàng</small>
+                </span>
+                <span class="us-vnpay-choice-check" aria-hidden="true"></span>
+              </button>
+            </div>
+            <input type="hidden" id="us-pay-vnpay-type" value="VNPay-QR">
+          </div>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="momo" hidden>
+          <p class="us-pay-method-note"><strong>Ví Momo:</strong> Gửi yêu cầu thanh toán trực tiếp đến số điện thoại liên kết ví MoMo của bạn.</p>
+          <div class="us-pay-field">
+            <label for="us-pay-momo-phone">Số điện thoại Ví Momo</label>
+            <input id="us-pay-momo-phone" type="tel" maxlength="20" placeholder="09xx xxx xxx">
+          </div>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="visa" hidden>
+          <p class="us-pay-method-note"><strong>Thẻ Visa:</strong> Nhập thông tin thẻ thanh toán quốc tế để xác nhận đặt lịch dịch vụ.</p>
+          <div class="us-pay-field">
+            <label for="us-pay-visa-holder">Tên chủ thẻ Visa</label>
+            <input id="us-pay-visa-holder" type="text" maxlength="80" placeholder="NGUYEN PHUC ANH KHOI">
+          </div>
+          <div class="us-pay-field">
+            <label for="us-pay-visa-number">Số thẻ Visa</label>
+            <input id="us-pay-visa-number" type="text" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="4532 •••• •••• ••••">
+          </div>
+          <div class="us-pay-grid-2">
+            <div class="us-pay-field">
+              <label for="us-pay-visa-exp">Ngày hết hạn</label>
+              <input id="us-pay-visa-exp" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY">
+            </div>
+            <div class="us-pay-field">
+              <label for="us-pay-visa-cvv">Mã CVV</label>
+              <input id="us-pay-visa-cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="mastercard" hidden>
+          <p class="us-pay-method-note"><strong>Thẻ Mastercard:</strong> Nhập thông tin thẻ thanh toán quốc tế để xác nhận đặt lịch dịch vụ.</p>
+          <div class="us-pay-field">
+            <label for="us-pay-mc-holder">Tên chủ thẻ Mastercard</label>
+            <input id="us-pay-mc-holder" type="text" maxlength="80" placeholder="NGUYEN PHUC ANH KHOI">
+          </div>
+          <div class="us-pay-field">
+            <label for="us-pay-mc-number">Số thẻ Mastercard</label>
+            <input id="us-pay-mc-number" type="text" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="5412 •••• •••• ••••">
+          </div>
+          <div class="us-pay-grid-2">
+            <div class="us-pay-field">
+              <label for="us-pay-mc-exp">Ngày hết hạn</label>
+              <input id="us-pay-mc-exp" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY">
+            </div>
+            <div class="us-pay-field">
+              <label for="us-pay-mc-cvv">Mã CVV</label>
+              <input id="us-pay-mc-cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+        </div>
+
+        <div class="us-pay-method-panel" data-pay-panel="paypal" hidden>
+          <p class="us-pay-method-note"><strong>Paypal:</strong> Nhập email tài khoản PayPal để tạo hóa đơn thanh toán cho đơn đặt lịch của bạn.</p>
+          <div class="us-pay-field">
+            <label for="us-pay-paypal-email">Email tài khoản Paypal</label>
+            <input id="us-pay-paypal-email" type="email" maxlength="120" placeholder="example@gmail.com">
+          </div>
+        </div>
+
+        <div class="us-pay-field">
+          <label for="us-demo-name">Họ và tên đại diện</label>
+          <input id="us-demo-name" type="text" autocomplete="name" maxlength="100" required placeholder="Nguyễn Phúc Anh Khôi">
+        </div>
+
+        <div class="us-pay-field">
+          <label for="us-demo-phone">Số điện thoại liên hệ</label>
+          <input id="us-demo-phone" type="tel" autocomplete="tel" maxlength="20" required placeholder="09xx xxx xxx">
+        </div>
+
+        <div class="us-pay-field">
+          <label for="us-demo-date-display">Ngày dự kiến</label>
+          <div class="us-date-picker" id="us-date-picker">
+            <div class="us-date-input-wrap">
+              <svg class="us-date-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input id="us-demo-date-display" type="text" autocomplete="off" inputmode="none" required aria-haspopup="dialog" aria-expanded="false" aria-controls="us-date-popover" placeholder="Chọn ngày dự kiến (dd/mm/yyyy)">
+              <button type="button" class="us-date-toggle" id="us-date-toggle" aria-label="Mở lịch chọn ngày">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </button>
+            </div>
+            <input type="hidden" id="us-demo-date" value="">
+            <div id="us-date-popover" class="us-date-popover" role="dialog" aria-label="Chọn ngày dự kiến" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="us-pay-summary">
+        <div><span>Tạm tính</span><strong id="us-cart-subtotal">0 ₫</strong></div>
+        <div><span>Tư vấn &amp; lên concept</span><strong>Miễn phí</strong></div>
+        <div class="us-pay-summary-total"><span>Tổng cộng (tham khảo)</span><strong id="us-cart-total" aria-live="polite">0 ₫</strong></div>
+      </div>
+
+      <button type="submit" class="us-pay-submit" id="us-demo-submit" disabled hidden>
+        <strong id="us-cart-btn-total">0 ₫</strong>
+        <span id="us-demo-submit-label">Đặt lịch ngay <svg class="us-arrow us-arrow--right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+
+      <p class="us-pay-disclaimer">Thông tin đặt lịch được bảo mật và US Studio sẽ liên hệ xác nhận lịch trình chi tiết cùng bạn.</p>
+    </form>
+
+    <div id="us-demo-result" class="us-pay-result" role="status" hidden>
+      <span class="us-pay-result-badge">✓ THANH TOÁN THÀNH CÔNG</span>
+      <h4>Your story starts here.</h4>
+      <p id="us-demo-result-detail">Thanh toán thành công. Cảm ơn bạn đã đặt dịch vụ tại US Studio!</p>
+    </div>
+    <p id="us-cart-status" role="status"></p>
+  </aside>
+</section>
+
+<dialog id="us-cart-clear-dialog" class="us-confirm-dialog" aria-labelledby="us-clear-dialog-title" aria-describedby="us-clear-dialog-desc">
+  <div class="us-confirm-card">
+    <span class="us-confirm-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    </span>
+    <h3 id="us-clear-dialog-title">Bạn có chắc chắn muốn xóa?</h3>
+    <p id="us-clear-dialog-desc">Toàn bộ dịch vụ đang có trong giỏ hàng sẽ bị xóa và không thể hoàn tác.</p>
+    <div class="us-confirm-actions">
+      <button type="button" class="us-confirm-cancel" id="us-cart-clear-cancel">Hủy</button>
+      <button type="button" class="us-confirm-danger" id="us-cart-clear-confirm">Xóa tất cả</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="us-qr-dialog" class="us-confirm-dialog us-qr-dialog" aria-labelledby="us-qr-dialog-title">
+  <div class="us-qr-card">
+    <div class="us-qr-head">
+      <div>
+        <span class="us-qr-kicker">US STUDIO · VIETQR</span>
+        <h3 id="us-qr-dialog-title">Quét mã để thanh toán</h3>
+      </div>
+      <button type="button" class="us-qr-close" id="us-qr-close" aria-label="Đóng cửa sổ QR">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+
+    <div id="us-qr-pending">
+      <a id="us-qr-link" class="us-qr-frame" href="#" target="_blank" rel="noopener noreferrer" title="Bấm để mở trang thanh toán US Studio">
+        <img id="us-qr-img" alt="Mã QR thanh toán US Studio" width="220" height="220">
+        <span class="us-qr-frame-hint">Quét bằng điện thoại hoặc bấm vào mã QR</span>
+      </a>
+
+      <div class="us-qr-info">
+        <div><span>Phương thức</span><strong id="us-qr-method">Chuyển khoản ngân hàng</strong></div>
+        <div><span>Mã đơn</span><strong id="us-qr-order">US-ORDER</strong></div>
+        <div><span>Số tiền</span><strong id="us-qr-amount" class="us-qr-amount">0 ₫</strong></div>
+      </div>
+
+      <div class="us-qr-waiting">
+        <span class="us-qr-pulse" aria-hidden="true"></span>
+        <span>Đang chờ xác nhận thanh toán…</span>
+      </div>
+
+      <div class="us-qr-actions">
+        <a id="us-qr-open-btn" class="us-qr-open-btn" href="#" target="_blank" rel="noopener noreferrer">Mở trang thanh toán ↗</a>
+      </div>
+    </div>
+
+    <div id="us-qr-done" class="us-qr-done" hidden>
+      <div class="us-qr-done-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+      </div>
+      <h4 class="us-qr-done-title">Thanh toán thành công!</h4>
+      <p class="us-qr-done-detail" id="us-qr-done-detail"></p>
+      <p class="us-qr-done-sub" id="us-qr-done-sub">Cửa sổ sẽ tự đóng sau 10 giây</p>
+      <div class="us-qr-actions">
+        <a class="us-qr-open-btn" href="{{ "orders/" | relURL }}">Xem Đơn của tôi ↗</a>
+        <button type="button" class="us-qr-manual-btn us-qr-done-close" id="us-qr-done-close">Đóng (10s)</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<section class="us-faq">
+  <p class="us-eyebrow">RÕ RÀNG TỪ BƯỚC ĐẦU</p>
+  <h2>Mỗi dịch vụ.<br><span>Một đơn vị tính.</span></h2>
+  <details><summary>Giá được tính như thế nào?</summary><p>Classbook tính theo cuốn; Storytelling tính theo bạn; Portrait và Next Chapter theo người; Family theo gia đình; Camera Hiring theo ngày 24 giờ. Tổng tham khảo bằng đơn giá nhân số lượng từng loại.</p></details>
+  <details><summary>Nếu nhóm vượt quy mô một gói thì sao?</summary><p>Quy mô tối đa được ghi trên từng dịch vụ. Nếu nhóm lớn hơn hoặc muốn lịch trình riêng, hãy liên hệ tư vấn để thống nhất báo giá; không mặc định một gói phục vụ mọi sĩ số.</p></details>
+  <details><summary>Có thể kết hợp nhiều dịch vụ trong cùng một đơn không?</summary><p>Hoàn toàn có thể. Bạn chỉ cần thêm từng dịch vụ mong muốn vào giỏ hàng — ví dụ kết hợp US Storytelling cho cả lớp cùng US Classbook hoặc US Portrait cá nhân — tổng chi phí sẽ được tính minh bạch theo đúng đơn vị từng gói.</p></details>
+  <details><summary>Thời gian bàn giao ảnh, video và sách kỷ yếu là bao lâu?</summary><p>Ảnh hậu kỳ và video highlight thường được bàn giao trong 7–14 ngày làm việc sau buổi chụp. Riêng US Classbook sẽ có bước duyệt bố cục cùng lớp trước khi in ấn và giao tận tay trong 2–3 tuần tiếp theo.</p></details>
+</section>

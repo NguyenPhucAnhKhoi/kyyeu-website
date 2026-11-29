@@ -1,3 +1,124 @@
-<div class="us-page-heading"><div><p class="us-eyebrow">A COLLECTION OF OUR STORIES</p><h2>Không cần giống ai.<br>Chỉ cần <span>giống chúng mình.</span></h2></div><p>Các bảng cảm hứng để bắt đầu ý tưởng.<br>Concept được điều chỉnh theo cá tính của lớp.</p></div>
-<div class="us-filter-row" role="group" aria-label="Lọc chủ đề"><button type="button" data-us-filter="all" aria-pressed="true">Tất cả</button><button type="button" data-us-filter="school" aria-pressed="false">Giảng đường</button><button type="button" data-us-filter="vintage" aria-pressed="false">Hoài niệm</button><button type="button" data-us-filter="creative" aria-pressed="false">Cá tính</button><span id="us-concept-count" role="status">4 chủ đề</span></div>
-<div class="us-concept-grid"><article class="us-concept" data-us-category="school"><div class="us-mood us-mood-school"><span class="us-mood-code">US / MOODBOARD 01</span><strong>CAMPUS,<br>OUR WAY.</strong><span class="us-mood-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><div class="us-palette" aria-label="Bảng màu gợi ý"><i style="background:#e7eadf"></i><i style="background:#a8b9a3"></i><i style="background:#f5e7be"></i></div></div><div class="us-concept-info"><p class="us-eyebrow">Giảng đường · Phòng lab · Thư viện</p><h3>Campus, Our Way</h3><p>Lưu lại thư viện, phòng lab và góc học nhóm — những nơi đã chứng kiến bốn năm trưởng thành.</p><a class="us-text-link" href="{{ "advise/" | relURL }}?concept=trong-veo">Chọn cảm hứng này {{ partial "us/arrow.html" "up-right" }}</a></div></article><article class="us-concept" data-us-category="creative"><div class="us-mood us-mood-elegant"><span class="us-mood-code">US / MOODBOARD 02</span><img src="{{ "images/home/schooldays.jpg" | relURL }}?v=20261124" alt="Nhóm bạn mặc suit trong bộ ảnh hiện có của studio" width="720" height="480" loading="lazy"><strong>FACES<br>OF US.</strong><span class="us-mood-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><div class="us-palette" aria-label="Bảng màu gợi ý"><i style="background:#132b42"></i><i style="background:#d5c5a7"></i><i style="background:#ebe7df"></i></div></div><div class="us-concept-info"><p class="us-eyebrow">Suit · Kiến trúc · Tối giản</p><h3>Faces of US</h3><p>Trang phục đồng điệu và những đường nét kiến trúc làm nổi bật từng cá tính.</p><a class="us-text-link" href="{{ "advise/" | relURL }}?concept=thanh-lich">Chọn cảm hứng này {{ partial "us/arrow.html" "up-right" }}</a></div></article><article class="us-concept" data-us-category="vintage"><div class="us-mood us-mood-vintage"><span class="us-mood-code">US / MOODBOARD 03</span><strong>THE LAST<br>SEMESTER.</strong><span class="us-mood-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><div class="us-palette" aria-label="Bảng màu gợi ý"><i style="background:#a95e38"></i><i style="background:#d5b989"></i><i style="background:#f0e3c7"></i></div></div><div class="us-concept-info"><p class="us-eyebrow">Film · Tông ấm · Hoài niệm</p><h3>The Last Semester</h3><p>Màu ảnh ấm, chút hạt film và những câu chuyện như được cất trong một lá thư.</p><a class="us-text-link" href="{{ "advise/" | relURL }}?concept=hoai-niem">Chọn cảm hứng này {{ partial "us/arrow.html" "up-right" }}</a></div></article><article class="us-concept" data-us-category="creative"><div class="us-mood us-mood-bold"><span class="us-mood-code">US / MOODBOARD 04</span><strong>BETWEEN<br>THE FRAMES.</strong><span class="us-mood-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><div class="us-palette" aria-label="Bảng màu gợi ý"><i style="background:#7928ca"></i><i style="background:#9b3cbd"></i><i style="background:#ffe269"></i></div></div><div class="us-concept-info"><p class="us-eyebrow">Màu sắc · Chuyển động · Năng lượng</p><h3>Between the Frames</h3><p>Khoảnh khắc giữa các lần bấm máy: tiếng cười, hậu trường và những tương tác không cần sắp đặt.</p><a class="us-text-link" href="{{ "advise/" | relURL }}?concept=ruc-ro">Chọn cảm hứng này {{ partial "us/arrow.html" "up-right" }}</a></div></article></div>
+{{- $slots := slice "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" -}}
+
+<section class="us-concept-intro">
+  <div class="us-page-heading">
+    <div>
+      <p class="us-eyebrow">A COLLECTION OF OUR STORIES</p>
+      <h2>Không cần giống ai.<br>Chỉ cần <span>giống chúng mình.</span></h2>
+    </div>
+    <p>Khám phá bộ sưu tập 10 concept dành cho sinh viên đại học của US Studio. Bấm vào từng ảnh để xem lớn hoặc chọn xem chi tiết từng concept.</p>
+  </div>
+
+  <div class="us-concept-filter-bar">
+    <div class="us-concept-status-note">
+      <span class="us-concept-dot" aria-hidden="true"></span>
+      <span>Trọn bộ 10 chủ đề kỷ yếu đặc trưng của US Studio</span>
+    </div>
+    <span id="us-concept-count" class="us-concept-count" role="status">{{ len $slots }} concepts</span>
+  </div>
+</section>
+
+<section class="us-concept-lookbook" aria-label="Danh sách 10 concept US Studio">
+  {{- range $num := $slots }}
+  {{- $page := site.GetPage (printf "/concept/concept-%s" $num) -}}
+  {{- $title := printf "Concept %s" $num -}}
+  {{- $desc := printf "Chưa có nội dung — ý tưởng, bảng màu và hình ảnh minh họa cho Concept %s sẽ được cập nhật sớm." $num -}}
+  {{- $cat := "Sắp ra mắt" -}}
+  {{- $photos := slice -}}
+  {{- $palette := slice -}}
+  {{- $photoSource := "" -}}
+  {{- if $page -}}
+    {{- $title = $page.Title | default $title -}}
+    {{- with $page.Params.summary }}{{ $desc = . }}{{ end -}}
+    {{- with $page.Params.category_label }}{{ $cat = . }}{{ end -}}
+    {{- with $page.Params.demo_images }}{{ $photos = . }}{{ end -}}
+    {{- with $page.Params.palette }}{{ $palette = . }}{{ end -}}
+    {{- with $page.Params.photo_source }}{{ $photoSource = . }}{{ end -}}
+  {{- end -}}
+  {{- $hasPhotos := gt (len $photos) 0 -}}
+
+  <article class="us-concept-card{{ if not $hasPhotos }} is-placeholder{{ end }}">
+    <div class="us-concept-media-grid">
+      {{- if $hasPhotos }}
+        {{- range $idx, $photo := first 3 $photos }}
+        {{- $srcCredit := $photo.source | default $photoSource -}}
+        <figure class="us-concept-shot{{ if eq $idx 0 }} is-lead{{ end }}{{ with $srcCredit }} has-source{{ end }}"{{ with $srcCredit }} title="Nguồn tham khảo: {{ . }}"{{ end }}>
+          <img src="{{ $photo.src | relURL }}" alt="{{ $photo.alt | default $title }}" loading="lazy">
+          {{- if eq $idx 0 }}
+          <span class="us-concept-num">{{ $num }}</span>
+          <span class="us-concept-cat">{{ $cat }}</span>
+          {{- end }}
+          {{- with $srcCredit }}<span class="us-image-source">Nguồn tham khảo: {{ . }}</span>{{ end }}
+        </figure>
+        {{- end }}
+      {{- else }}
+        <div class="us-concept-shot is-lead is-empty" aria-hidden="true">
+          <span class="us-concept-num">{{ $num }}</span>
+          <span class="us-concept-cat">{{ $cat }}</span>
+          <div class="us-concept-empty-mark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg>
+            <span>Ảnh chính · Concept {{ $num }}</span>
+          </div>
+        </div>
+        <div class="us-concept-shot is-empty" aria-hidden="true">
+          <div class="us-concept-empty-mark is-sm"><span>Ảnh phụ 01</span></div>
+        </div>
+        <div class="us-concept-shot is-empty" aria-hidden="true">
+          <div class="us-concept-empty-mark is-sm"><span>Ảnh phụ 02</span></div>
+        </div>
+      {{- end }}
+    </div>
+
+    <div class="us-concept-body">
+      <div class="us-concept-top">
+        <div>
+          <p class="us-concept-kicker">US / CONCEPT {{ $num }}</p>
+          <h3>{{ $title }}</h3>
+        </div>
+        {{- if gt (len $palette) 0 }}
+        <div class="us-concept-swatches" aria-label="Bảng màu gợi ý">
+          {{- range $palette }}
+          <span style="background:{{ . }}" title="{{ . }}"></span>
+          {{- end }}
+        </div>
+        {{- else }}
+        <div class="us-concept-swatches is-empty" aria-label="Bảng màu đang cập nhật">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        {{- end }}
+      </div>
+
+      <p class="us-concept-desc">{{ $desc }}</p>
+
+      <div class="us-concept-foot">
+        {{- if $hasPhotos }}
+        <span class="us-concept-draft-pill">{{ len $photos }} ảnh mẫu</span>
+        <a class="us-concept-cta" href="{{ printf "concept/concept-%s/" $num | relURL }}">
+          <span>Xem thêm về concept</span>
+          {{ partial "us/arrow.html" "right" }}
+        </a>
+        {{- else }}
+        <span class="us-concept-draft-pill">Đang lên ý tưởng</span>
+        <a class="us-concept-cta is-subtle" href="{{ printf "concept/concept-%s/" $num | relURL }}">
+          <span>Xem thêm về concept</span>
+          {{ partial "us/arrow.html" "right" }}
+        </a>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+  {{- end }}
+</section>
+
+<section class="us-concept-custom">
+  <div class="us-concept-custom-copy">
+    <p class="us-eyebrow">BESPOKE DIRECTION</p>
+    <h2>Muốn phối hợp hoặc tạo<br><span>concept riêng của lớp?</span></h2>
+    <p>Bạn có thể chọn 1 màu chủ đạo, địa điểm gắn bó của khoa hoặc ghép nhiều cảm hứng lại với nhau — team sáng tạo US Studio sẽ dựng moodboard riêng trước ngày chụp.</p>
+  </div>
+  <div class="us-concept-custom-actions">
+    <a class="us-button" href="{{ "advise/" | relURL }}">Tư vấn concept riêng <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span></a>
+    <a class="us-concept-ghost-btn" href="{{ "services/" | relURL }}">Xem bảng giá dịch vụ {{ partial "us/arrow.html" "right" }}</a>
+  </div>
+  <span class="us-concept-custom-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span>
+</section>

@@ -1,11 +1,10 @@
 ---
-title: "Album & chủ đề"
-eyebrow: "US ARCHIVE"
+title: "Concepts"
+eyebrow: "US CONCEPT LOOKBOOK"
 headline: "Câu chuyện của mình."
 highlight: "Cảm hứng của bạn."
-intro: "Những hướng kể chuyện về sinh viên đại học. Giữ lại chốn quen, cá tính và các khoảnh khắc tự nhiên trong từng bộ ảnh."
+intro: "10 concept kỷ yếu đại học của US Studio — đang được cập nhật ý tưởng và hình ảnh minh họa."
 type: "us-page"
 view: "concept"
-description: "Những hướng kể chuyện về sinh viên đại học. Giữ lại chốn quen, cá tính và các khoảnh khắc tự nhiên trong từng bộ ảnh."
-draft: true
+description: "Bộ sưu tập 10 concept kỷ yếu đại học của US Studio."
 ---

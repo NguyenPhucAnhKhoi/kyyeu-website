@@ -1,0 +1,104 @@
+{{- $num := .Params.concept_num | default "01" -}}
+<p class="us-detail-back"><a class="us-detail-back-btn" href="{{ "concept/" | relURL }}"><span class="us-back-icon" aria-hidden="true"><svg class="us-arrow us-arrow--left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quay lại tất cả chủ đề</span></a></p>
+
+<article class="us-service-detail-main">
+  <p class="us-eyebrow">CHI TIẾT CONCEPT {{ $num }}{{ with .Params.category_label }} · {{ . }}{{ end }}</p>
+  <h1 id="us-page-title" class="us-detail-title"><span>{{ .Title }}</span></h1>
+
+  <div class="us-detail-story-row">
+    <div class="us-detail-story-col">
+      {{ with .Content }}
+      <div class="us-detail-story">{{ . }}</div>
+      {{ else }}
+      <p class="us-detail-desc">Phần giới thiệu cho {{ .Title }} đang được cập nhật.</p>
+      {{ end }}
+      {{ with .Params.tagline }}
+      <p class="us-detail-tagline">“{{ . }}”</p>
+      {{ end }}
+    </div>
+  </div>
+
+  {{ with .Params.styles }}
+  <section class="us-cd-section" aria-label="Phong cách chụp ảnh">
+    <p class="us-eyebrow">GỢI Ý THỰC HIỆN</p>
+    <h2 class="us-cd-heading">Phong cách <span>chụp ảnh</span></h2>
+    <div class="us-cd-styles-grid">
+      {{ range $i, $st := . }}
+      <div class="us-cd-style-card">
+        <span class="us-cd-style-num">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $st.name }}</h3>
+        <p>{{ $st.desc }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Params.styling }}
+  <section class="us-cd-section" aria-label="Trang phục, phụ kiện và bối cảnh">
+    <p class="us-eyebrow">CHUẨN BỊ CHO BUỔI CHỤP</p>
+    <h2 class="us-cd-heading">Trang phục, phụ kiện <span>&amp; bối cảnh</span></h2>
+    <div class="us-cd-prep-grid">
+      {{ with .outfits }}<div class="us-cd-prep-card"><span>Trang phục</span><p>{{ . }}</p></div>{{ end }}
+      {{ with .props }}<div class="us-cd-prep-card"><span>Phụ kiện</span><p>{{ . }}</p></div>{{ end }}
+      {{ with .locations }}<div class="us-cd-prep-card"><span>Bối cảnh</span><p>{{ . }}</p></div>{{ end }}
+      {{ with .tones }}<div class="us-cd-prep-card"><span>Tông màu</span><p>{{ . }}</p></div>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Params.reasons }}
+  <section class="us-cd-section" aria-label="Vì sao nên chọn concept này">
+    <p class="us-eyebrow">ĐIỂM NỔI BẬT</p>
+    <h2 class="us-cd-heading">Vì sao nên chọn <span>{{ $.Title }}?</span></h2>
+    <ul class="us-cd-reasons">
+      {{ range . }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <figure class="us-detail-media us-cd-section" aria-label="Một số ảnh mẫu cho concept {{ .Title }}">
+    <figcaption class="us-detail-video-title">
+      <span class="us-video-title-dot" aria-hidden="true"></span>
+      <span>Một số ảnh mẫu cho concept<span class="us-video-title-star" aria-hidden="true">{{ partial "us/symbol.html" "asterisk" }}</span><strong>{{ .Title }}</strong></span>
+    </figcaption>
+    {{ with .Params.demo_images }}
+    {{- $pageSource := $.Params.photo_source -}}
+    <div class="us-detail-image-grid is-{{ $.Params.demo_images_layout | default "landscape" }}">
+      {{ range $i, $img := . }}
+      {{- $imgSource := $img.source | default $pageSource -}}
+      <div class="us-detail-image-card{{ with $imgSource }} has-source{{ end }}"{{ with $imgSource }} title="Nguồn tham khảo: {{ . }}"{{ end }}>
+        <img src="{{ $img.src | relURL }}" alt="{{ $img.alt | default (printf "%s — Ảnh %d" $.Title (add $i 1)) }}" loading="lazy">
+        {{ with $img.label }}<span class="us-detail-image-tag">{{ . }}</span>{{ end }}
+        {{ with $imgSource }}<span class="us-image-source">Nguồn tham khảo: {{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ else }}
+    <div class="us-detail-image-grid is-landscape">
+      {{- range $idx := slice "01" "02" "03" "04" }}
+      <div class="us-concept-shot is-empty" aria-hidden="true">
+        <div class="us-concept-empty-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg>
+          <span>Ảnh mẫu {{ $idx }}</span>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    {{ end }}
+  </figure>
+
+  <div class="us-concept-detail-cta">
+    <div class="us-concept-detail-cta-copy">
+      <p class="us-eyebrow">YÊU THÍCH PHONG CÁCH NÀY?</p>
+      <h3>Tư vấn cho concept <span>{{ .Title }}</span></h3>
+      <p>Đội ngũ US Studio sẽ cung cấp thêm thông tin chi tiết về concept này, đồng thời gợi ý địa điểm, trang phục và gói dịch vụ phù hợp nhất cho lớp bạn.</p>
+    </div>
+    <a class="us-button" href="{{ printf "advise/?concept=concept-%s" $num | relURL }}">
+      Tư vấn cho concept này
+      <span aria-hidden="true">{{ partial "us/arrow.html" "up-right" }}</span>
+    </a>
+  </div>
+</article>

@@ -98,8 +98,10 @@ mapMarker = "images/marker.png"
 # Google Analitycs
 googleAnalyticsID = "" # Your ID
 # Contact Information
-mobile = "0124857985320"
-email = "demo@email.com"
+mobile = "0813162631"
+us_phone = "0813 162 631"
+email = "us-studio@gmail.com"
+us_email = "us-studio@gmail.com"
 location = "227 Nguyễn Văn Cừ, Phường Chợ Quán, Hồ Chí Minh, Việt Nam"
 location_icon = "images/location.png"
 # copyright

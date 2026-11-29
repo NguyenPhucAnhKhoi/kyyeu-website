@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1c0838">
+  <title>Xác nhận thanh toán — US Studio</title>
+  <link rel="icon" href="/images/us-favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      margin: 0;
+      height: 100%;
+      background: #140628;
+    }
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(168, 85, 247, .35), transparent 52%), linear-gradient(160deg, #120524 0%, #240b46 54%, #140628 100%);
+      background-attachment: fixed;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: min(410px, 100%);
+      padding: 30px 26px 26px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(233, 213, 255, .24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 32px 72px rgba(6, 2, 16, .65);
+      text-align: center;
+    }
+    .brand, .pay-btn, svg, img {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #e9d5ff;
+      margin-bottom: 18px;
+    }
+    .brand b { color: #e879f9; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+    .sub {
+      margin: 0 0 20px;
+      font-size: .88rem;
+      color: #d6c3f2;
+    }
+    .amount-box {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(16, 5, 31, .42);
+      border: 1px solid rgba(233, 213, 255, .2);
+      margin-bottom: 18px;
+    }
+    .amount-label {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #c8b0ea;
+      margin-bottom: 6px;
+    }
+    .amount {
+      font-size: clamp(1.75rem, 6vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -.5px;
+      color: #fff;
+    }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .12);
+      margin-bottom: 22px;
+      text-align: left;
+      font-size: .86rem;
+    }
+    .meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .meta span { color: #cbb6e8; }
+    .meta strong { color: #fff; text-align: right; }
+    .pay-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #b565ff 0%, #7928ca 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: .2px;
+      cursor: pointer;
+      box-shadow: 0 16px 32px -10px rgba(168, 85, 247, .72);
+      transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+    }
+    .pay-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 38px -10px rgba(168, 85, 247, .85);
+    }
+    .pay-btn:active { transform: translateY(0); }
+    .pay-btn:disabled { opacity: .6; cursor: default; transform: none; }
+    .done-state[hidden] { display: none; }
+    .done-icon {
+      width: 64px;
+      height: 64px;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, .2);
+      border: 2px solid #34d399;
+      color: #6ee7b7;
+      display: grid;
+      place-items: center;
+      animation: pop .32s cubic-bezier(.22, 1.28, .36, 1);
+    }
+    @keyframes pop {
+      from { transform: scale(.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .done-title {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+    .done-note {
+      margin: 0;
+      font-size: .88rem;
+      line-height: 1.6;
+      color: #e4d4fa;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">US STUDIO <b>·</b> PAY</div>
+
+    <div id="pending-view">
+      <h1>Xác nhận thanh toán</h1>
+      <p class="sub" id="pay-method-text">Chuyển khoản VietQR</p>
+
+      <div class="amount-box">
+        <span class="amount-label">Số tiền thanh toán</span>
+        <div class="amount" id="pay-amount">0 ₫</div>
+      </div>
+
+      <div class="meta">
+        <div><span>Mã đơn</span><strong id="pay-order">US-ORDER</strong></div>
+        <div><span>Người nhận</span><strong>US Studio</strong></div>
+        <div><span>Khách hàng</span><strong id="pay-name">Khách hàng</strong></div>
+      </div>
+
+      <button type="button" class="pay-btn" id="pay-confirm-btn">Thanh toán</button>
+    </div>
+
+    <div id="done-view" class="done-state" hidden>
+      <div class="done-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+      </div>
+      <h2 class="done-title">Thanh toán thành công!</h2>
+      <p class="done-note" id="done-note">Đơn hàng đã được xác nhận tự động trên website US Studio. Bạn có thể đóng trang này.</p>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const p = new URLSearchParams(location.search);
+      const order = p.get('order') || 'US-ORDER';
+      const amount = p.get('amount') || '0 ₫';
+      const method = p.get('method') || 'Chuyển khoản ngân hàng';
+      const name = p.get('name') || 'Khách hàng';
+      const topic = p.get('topic') || '';
+      document.getElementById('pay-order').textContent = order;
+      document.getElementById('pay-amount').textContent = amount;
+      document.getElementById('pay-method-text').textContent = method;
+      document.getElementById('pay-name').textContent = name;
+
+      const btn = document.getElementById('pay-confirm-btn');
+      const pendingView = document.getElementById('pending-view');
+      const doneView = document.getElementById('done-view');
+
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = 'Đang xác nhận…';
+        const payload = { order, status: 'paid', paidAt: Date.now() };
+        try { localStorage.setItem('us-studio-qr-paid', JSON.stringify(payload)); } catch {}
+        try {
+          const ch = new BroadcastChannel('us-studio-pay');
+          ch.postMessage(payload);
+          ch.close();
+        } catch {}
+        if (topic) {
+          try {
+            await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+              method: 'POST',
+              body: `paid:${order}`,
+            });
+          } catch {}
+        }
+        pendingView.hidden = true;
+        doneView.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
