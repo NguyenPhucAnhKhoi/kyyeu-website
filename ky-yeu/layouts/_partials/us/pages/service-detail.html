@@ -2,7 +2,7 @@
 {{- $serviceId := .Params.service_id -}}
 {{- $service := dict -}}
 {{- $serviceIndex := 0 -}}
-{{- range $i, $item := site.Data.us_services -}}
+{{- range $i, $item := hugo.Data.us_services -}}
   {{- if eq $item.id $serviceId -}}
     {{- $service = $item -}}
     {{- $serviceIndex = add $i 1 -}}
@@ -130,7 +130,7 @@
     <p>Bạn có thể kết hợp nhiều dịch vụ vào cùng một bộ sưu tập cho lớp hoặc nhóm bạn.</p>
   </div>
   <div class="us-detail-other-grid">
-    {{ range $i, $other := site.Data.us_services }}
+    {{ range $i, $other := hugo.Data.us_services }}
       {{ if ne $other.id $serviceId }}
       <a class="us-detail-other-card" href="{{ printf "services/%s/" $other.id | relURL }}">
         <p class="us-eyebrow">{{ printf "%02d" (add $i 1) }} / {{ $other.label }}</p>

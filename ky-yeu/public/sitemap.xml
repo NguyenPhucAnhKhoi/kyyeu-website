@@ -2,101 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/faq/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/blog/post-1/</loc>
   </url><url>
-    <loc>/products/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/payment/</loc>
   </url><url>
-    <loc>/products/taba-cream.1/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/concept-08/</loc>
   </url><url>
-    <loc>/products/taba-cream.2/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/about/</loc>
   </url><url>
-    <loc>/products/taba-cream/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/blog/post-3/</loc>
   </url><url>
-    <loc>/products/taba-facewash.1/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/</loc>
   </url><url>
-    <loc>/products/taba-facewash.2/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/concept-09/</loc>
   </url><url>
-    <loc>/products/taba-facewash/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/services/</loc>
   </url><url>
-    <loc>/products/taba-shampoo.1/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/orders/</loc>
   </url><url>
-    <loc>/products/taba-shampoo.2/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/concept-10/</loc>
   </url><url>
-    <loc>/products/taba-shampoo/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/concept-07/</loc>
   </url><url>
-    <loc>/terms-conditions/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/concept/concept-02/</loc>
   </url><url>
-    <loc>/</loc>
-    <lastmod>2019-10-17T11:22:16+06:00</lastmod>
+    <loc>//localhost:1313/contact/</loc>
   </url><url>
-    <loc>/blog/post-1/</loc>
+    <loc>//localhost:1313/concept/concept-05/</loc>
   </url><url>
-    <loc>/payment/</loc>
+    <loc>//localhost:1313/concept/concept-04/</loc>
   </url><url>
-    <loc>/concept/concept-08/</loc>
+    <loc>//localhost:1313/concept/concept-06/</loc>
   </url><url>
-    <loc>/categories/</loc>
+    <loc>//localhost:1313/concept/concept-03/</loc>
   </url><url>
-    <loc>/about/</loc>
+    <loc>//localhost:1313/advise/</loc>
   </url><url>
-    <loc>/blog/post-3/</loc>
+    <loc>//localhost:1313/services/camera-hiring/</loc>
   </url><url>
-    <loc>/concept/</loc>
+    <loc>//localhost:1313/services/classbook/</loc>
   </url><url>
-    <loc>/concept/concept-09/</loc>
+    <loc>//localhost:1313/services/family/</loc>
   </url><url>
-    <loc>/services/</loc>
+    <loc>//localhost:1313/blog/</loc>
   </url><url>
-    <loc>/orders/</loc>
+    <loc>//localhost:1313/services/next-chapter/</loc>
   </url><url>
-    <loc>/concept/concept-10/</loc>
+    <loc>//localhost:1313/services/portrait/</loc>
   </url><url>
-    <loc>/concept/concept-07/</loc>
+    <loc>//localhost:1313/services/storytelling/</loc>
   </url><url>
-    <loc>/concept/concept-02/</loc>
+    <loc>//localhost:1313/</loc>
   </url><url>
-    <loc>/contact/</loc>
+    <loc>//localhost:1313/concept/concept-01/</loc>
   </url><url>
-    <loc>/concept/concept-05/</loc>
-  </url><url>
-    <loc>/concept/concept-04/</loc>
-  </url><url>
-    <loc>/concept/concept-06/</loc>
-  </url><url>
-    <loc>/tags/</loc>
-  </url><url>
-    <loc>/concept/concept-03/</loc>
-  </url><url>
-    <loc>/advise/</loc>
-  </url><url>
-    <loc>/services/camera-hiring/</loc>
-  </url><url>
-    <loc>/services/classbook/</loc>
-  </url><url>
-    <loc>/services/family/</loc>
-  </url><url>
-    <loc>/blog/</loc>
-  </url><url>
-    <loc>/services/next-chapter/</loc>
-  </url><url>
-    <loc>/services/portrait/</loc>
-  </url><url>
-    <loc>/services/storytelling/</loc>
-  </url><url>
-    <loc>/concept/concept-01/</loc>
-  </url><url>
-    <loc>/blog/post-2/</loc>
+    <loc>//localhost:1313/blog/post-2/</loc>
   </url>
 </urlset>

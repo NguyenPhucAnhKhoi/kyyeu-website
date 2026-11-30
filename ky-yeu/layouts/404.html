@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="us-home us-subpage">
+  <div class="us-dark">
+    {{ partial "us/header.html" . }}
+    <section class="us-page-hero us-container" aria-labelledby="us-page-title">
+      <div>
+        <p class="us-eyebrow"><span></span> 404 · KHÔNG TÌM THẤY TRANG</p>
+        <h1 id="us-page-title">Trang này<br><span>không tồn tại.</span></h1>
+        <p class="us-lead">Đường dẫn bạn vừa mở có thể đã thay đổi hoặc không còn khả dụng. Quay về trang chủ US Studio để tiếp tục khám phá nhé.</p>
+        <div class="us-actions">
+          <a class="us-button" href="{{ site.Home.RelPermalink }}">Về trang chủ <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
+          <a class="us-button us-button-red" href="{{ "services/" | relURL }}">Xem dịch vụ <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
+        </div>
+      </div>
+      <div class="us-page-symbol" aria-hidden="true"><span>{{ partial "us/symbol.html" "asterisk" }}</span><small>US STUDIO<br>MEMORIES.</small></div>
+    </section>
+  </div>
+</div>
+{{ end }}

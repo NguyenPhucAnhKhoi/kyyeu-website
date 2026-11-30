@@ -1,7 +1,5 @@
-{{ $us := or .IsHome (eq .Type "us-page") }}
 <!DOCTYPE html>
-<html lang="{{ if $us }}vi{{ else }}{{ site.Language.Locale }}{{ end }}">
-{{ if $us }}
+<html lang="vi">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10051f">
@@ -12,14 +10,12 @@
   <link rel="stylesheet" href="{{ "css/us-pages.css" | relURL }}?v=readable-20261130-48">
   <link rel="stylesheet" href="{{ "css/us-mobile.css" | relURL }}?v=readable-20261128-5">
   <script src="{{ "js/us-site.js" | relURL }}?v=readable-20261130-13" defer></script>
-  <script id="us-service-catalog" type="application/json">{{ site.Data.us_services | jsonify | safeJS }}</script>
+  <script id="us-service-catalog" type="application/json">{{ hugo.Data.us_services | jsonify | safeJS }}</script>
   <script src="{{ "js/us-collection.js" | relURL }}?v=readable-20261130-33" defer></script>
 </head>
-{{ else }}{{ partial "head.html" . }}{{ end }}
-<body{{ if $us }} class="us-site"{{ end }}>
-{{ if $us }}<a class="us-skip" href="#us-main">Đến nội dung chính</a>{{ else }}{{ partial "preloader.html" . }}{{ partial "header.html" . }}{{ end }}
-{{ block "main" . }}{{ end }}
-{{ if $us }}
+<body class="us-site">
+  <a class="us-skip" href="#us-main">Đến nội dung chính</a>
+  {{ block "main" . }}{{ end }}
   {{ partial "us/footer.html" . }}
   <div class="us-floating-cart-area">
     <a class="us-floating-cart" id="us-floating-cart" href="{{ "payment/" | relURL }}" aria-label="Giỏ hàng" title="Bấm để mở giỏ hàng, kéo để di chuyển" draggable="false">
@@ -39,5 +35,5 @@
       <span class="us-cart-badge" id="us-floating-cart-badge" hidden>0</span>
     </a>
   </div>
-{{ else }}{{ partial "footer.html" . }}{{ end }}
-</body></html>
+</body>
+</html>

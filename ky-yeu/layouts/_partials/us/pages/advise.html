@@ -140,7 +140,7 @@
           <input type="hidden" id="us-package" name="package" value="">
           <div class="us-cselect-menu" role="listbox" aria-label="Dịch vụ quan tâm" hidden>
             <button type="button" class="us-cselect-opt is-selected" role="option" aria-selected="true" data-value="">Cần tư vấn thêm</button>
-            {{ range site.Data.us_services }}
+            {{ range hugo.Data.us_services }}
             <button type="button" class="us-cselect-opt" role="option" aria-selected="false" data-value="{{ .id }}">{{ .name }}</button>
             {{ end }}
           </div>

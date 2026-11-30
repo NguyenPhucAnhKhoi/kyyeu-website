@@ -1,5 +1,0 @@
-baseURL = '/'
-locale = 'vi'
-title = 'US Studio — Một thời là chúng ta.'
-theme = 'hargo-hugo'
-timeZone = 'Asia/Ho_Chi_Minh'
