@@ -1,0 +1,92 @@
+{{- $slots := slice "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" -}}
+<dialog id="us-concept-picker-dialog" class="us-concept-picker-dialog" aria-labelledby="us-cp-title">
+  <div class="us-cp-shell">
+    <header class="us-cp-head">
+      <div class="us-cp-head-copy">
+        <p class="us-eyebrow" id="us-cp-kicker">CHỌN CHỦ ĐỀ CHO DỊCH VỤ</p>
+        <h2 id="us-cp-title">Chọn <span>concept yêu thích</span></h2>
+        <p class="us-cp-sub" id="us-cp-sub">Chọn 1 concept tự chọn cho bộ ảnh của bạn.</p>
+      </div>
+      <button type="button" class="us-cp-close" id="us-cp-close" aria-label="Đóng bảng chọn concept">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="us-cp-body" id="us-cp-body">
+      <section class="us-concept-lookbook" aria-label="Danh sách 10 concept để chọn">
+        {{- range $num := $slots }}
+        {{- $page := site.GetPage (printf "/concept/concept-%s" $num) -}}
+        {{- $title := printf "Concept %s" $num -}}
+        {{- $desc := "" -}}
+        {{- $cat := "Concept" -}}
+        {{- $photos := slice -}}
+        {{- $palette := slice -}}
+        {{- $photoSource := "" -}}
+        {{- if $page -}}
+          {{- $title = $page.Title | default $title -}}
+          {{- with $page.Params.summary }}{{ $desc = . }}{{ end -}}
+          {{- with $page.Params.category_label }}{{ $cat = . }}{{ end -}}
+          {{- with $page.Params.demo_images }}{{ $photos = . }}{{ end -}}
+          {{- with $page.Params.palette }}{{ $palette = . }}{{ end -}}
+          {{- with $page.Params.photo_source }}{{ $photoSource = . }}{{ end -}}
+        {{- end -}}
+        <article class="us-concept-card" data-picker-concept="concept-{{ $num }}" data-picker-title="{{ $title }}">
+          <div class="us-concept-media-grid">
+            {{- range $idx, $photo := first 3 $photos }}
+            {{- $srcCredit := $photo.source | default $photoSource -}}
+            <figure class="us-concept-shot{{ if eq $idx 0 }} is-lead{{ end }}{{ with $srcCredit }} has-source{{ end }}"{{ with $srcCredit }} title="Nguồn tham khảo: {{ . }}"{{ end }}>
+              <img src="{{ $photo.src | relURL }}" alt="{{ $photo.alt | default $title }}" loading="lazy">
+              {{- if eq $idx 0 }}
+              <span class="us-concept-num">{{ $num }}</span>
+              <span class="us-concept-cat">{{ $cat }}</span>
+              {{- end }}
+              {{- with $srcCredit }}<span class="us-image-source">Nguồn tham khảo: {{ . }}</span>{{ end }}
+            </figure>
+            {{- end }}
+          </div>
+
+          <div class="us-concept-body">
+            <div class="us-concept-top">
+              <div>
+                <p class="us-concept-kicker">US / CONCEPT {{ $num }}</p>
+                <h3>{{ $title }}</h3>
+              </div>
+              {{- if gt (len $palette) 0 }}
+              <div class="us-concept-swatches" aria-label="Bảng màu gợi ý">
+                {{- range $palette }}
+                <span style="background:{{ . }}" title="{{ . }}"></span>
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+
+            <p class="us-concept-desc">{{ $desc }}</p>
+
+            <div class="us-concept-foot">
+              <span class="us-concept-draft-pill">{{ len $photos }} ảnh mẫu</span>
+              <button type="button" class="us-concept-cta us-concept-pick-btn" data-pick-concept="concept-{{ $num }}" data-pick-title="{{ $title }}" aria-pressed="false">
+                <span class="us-pick-btn-label">Chọn concept</span>
+                {{ partial "us/arrow.html" "right" }}
+              </button>
+            </div>
+          </div>
+        </article>
+        {{- end }}
+      </section>
+    </div>
+
+    <footer class="us-cp-foot" id="us-cp-foot">
+      <div class="us-cp-selection">
+        <span class="us-cp-count" id="us-cp-count">Đã chọn 0/1 concept</span>
+        <div class="us-cp-chips" id="us-cp-chips"></div>
+      </div>
+      <div class="us-cp-actions">
+        <button type="button" class="us-confirm-cancel" id="us-cp-cancel">Hủy</button>
+        <button type="button" class="us-cp-confirm-btn" id="us-cp-confirm" disabled>
+          <span id="us-cp-confirm-label">Xác nhận &amp; Thêm vào giỏ</span>
+          {{ partial "us/arrow.html" "right" }}
+        </button>
+      </div>
+    </footer>
+  </div>
+</dialog>

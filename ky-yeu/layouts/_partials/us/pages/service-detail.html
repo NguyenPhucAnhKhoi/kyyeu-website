@@ -119,6 +119,7 @@
   <div class="us-detail-cart-loading" id="us-detail-cart-loading" role="status"></div>
   <a class="us-button us-detail-dock-btn" id="us-detail-cart-confirmation" href="{{ "payment/" | relURL }}" hidden>Xem giỏ hàng <span aria-hidden="true">{{ partial "us/arrow.html" "right" }}</span></a>
 </aside>
+{{ if or (eq .id "storytelling") (eq .id "portrait") }}{{ partial "us/concept-picker.html" $page }}{{ end }}
 
 <section class="us-detail-others">
   <div class="us-page-heading">

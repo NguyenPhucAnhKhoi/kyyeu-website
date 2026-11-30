@@ -59,7 +59,7 @@
         <div class="us-contact-tile-body">
           <span class="us-contact-tile-kicker">KẾT NỐI NHANH</span>
           <div class="us-contact-pills">
-            <a href="{{ "advise/" | relURL }}" class="us-contact-pill">Lên kế hoạch tư vấn ↗</a>
+            <a href="{{ "advise/" | relURL }}" class="us-contact-pill">Lên kế hoạch tư vấn {{ partial "us/arrow.html" "up-right" }}</a>
             <a href="{{ "services/" | relURL }}" class="us-contact-pill">Bảng giá dịch vụ</a>
             <a href="{{ "concept/" | relURL }}" class="us-contact-pill">Xem 10 chủ đề</a>
           </div>
@@ -110,12 +110,12 @@
       </button>
 
       <div id="us-contact-result" class="us-pay-result" role="status" hidden>
-        <span class="us-pay-result-badge">✓ ĐÃ GỬI LỜI NHẮN</span>
+        <span class="us-pay-result-badge">{{ partial "us/arrow.html" "check" }}<span>ĐÃ GỬI LỜI NHẮN</span></span>
         <h4>Cảm ơn bạn đã liên hệ!</h4>
         <p id="us-contact-result-detail">Đội ngũ US Studio sẽ phản hồi qua số điện thoại / Zalo của bạn trong thời gian sớm nhất.</p>
       </div>
 
-      <p class="us-contact-panel-foot">Cần bảng kế hoạch chi tiết hơn? <a href="{{ "advise/" | relURL }}">Mở trang Tư vấn ↗</a></p>
+      <p class="us-contact-panel-foot">Cần bảng kế hoạch chi tiết hơn? <a href="{{ "advise/" | relURL }}">Mở trang Tư vấn {{ partial "us/arrow.html" "up-right" }}</a></p>
     </form>
   </aside>
 </section>

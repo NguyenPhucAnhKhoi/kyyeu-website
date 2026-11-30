@@ -227,7 +227,7 @@
     </form>
 
     <div id="us-demo-result" class="us-pay-result" role="status" hidden>
-      <span class="us-pay-result-badge">✓ THANH TOÁN THÀNH CÔNG</span>
+      <span class="us-pay-result-badge">{{ partial "us/arrow.html" "check" }}<span>THANH TOÁN THÀNH CÔNG</span></span>
       <h4>Your story starts here.</h4>
       <p id="us-demo-result-detail">Thanh toán thành công. Cảm ơn bạn đã đặt dịch vụ tại US Studio!</p>
     </div>
@@ -279,7 +279,7 @@
       </div>
 
       <div class="us-qr-actions">
-        <a id="us-qr-open-btn" class="us-qr-open-btn" href="#" target="_blank" rel="noopener noreferrer">Mở trang thanh toán ↗</a>
+        <a id="us-qr-open-btn" class="us-qr-open-btn" href="#" target="_blank" rel="noopener noreferrer">Mở trang thanh toán {{ partial "us/arrow.html" "up-right" }}</a>
       </div>
     </div>
 
@@ -291,12 +291,14 @@
       <p class="us-qr-done-detail" id="us-qr-done-detail"></p>
       <p class="us-qr-done-sub" id="us-qr-done-sub">Cửa sổ sẽ tự đóng sau 10 giây</p>
       <div class="us-qr-actions">
-        <a class="us-qr-open-btn" href="{{ "orders/" | relURL }}">Xem Đơn của tôi ↗</a>
+        <a class="us-qr-open-btn" href="{{ "orders/" | relURL }}">Xem Đơn của tôi {{ partial "us/arrow.html" "up-right" }}</a>
         <button type="button" class="us-qr-manual-btn us-qr-done-close" id="us-qr-done-close">Đóng (10s)</button>
       </div>
     </div>
   </div>
 </dialog>
+
+{{ partial "us/concept-picker.html" . }}
 
 <section class="us-faq">
   <p class="us-eyebrow">RÕ RÀNG TỪ BƯỚC ĐẦU</p>

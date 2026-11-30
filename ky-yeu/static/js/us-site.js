@@ -153,7 +153,7 @@
   const form=document.querySelector('#us-booking-form');
   if(!form)return;
   const storageKey='us-studo-hugo-consultation-v1';
-  const keys=['name','phone','email','classroom','size','date','package','concept','message'];
+  const keys=['name','phone','email','classroom','size','date','package','concept','concept2','message'];
   const status=document.querySelector('#us-draft-status');
   const summary=document.querySelector('#us-summary');
   const requestText=document.querySelector('#us-request-text');
@@ -255,6 +255,7 @@
       e.preventDefault();
     });
   }
+  const CONCEPT_COUNTS={storytelling:1,portrait:2};
   const cselects=[...form.querySelectorAll('[data-cselect]')];
   const closeAllCSelects=except=>{
     cselects.forEach(cs=>{
@@ -264,6 +265,57 @@
       const menu=cs.querySelector('.us-cselect-menu');
       if(menu)menu.hidden=true;
     });
+  };
+  const setConceptFieldState=(keyName,allowed)=>{
+    const cs=form.querySelector(`[data-cselect="${keyName}"]`);
+    if(!cs)return;
+    const btn=cs.querySelector('.us-cselect-btn');
+    const menu=cs.querySelector('.us-cselect-menu');
+    const labelEl=cs.querySelector('.us-cselect-val');
+    const hidden=cs.querySelector('input[type="hidden"]');
+    cs.classList.toggle('is-disabled',!allowed);
+    if(btn){
+      btn.disabled=!allowed;
+      btn.setAttribute('aria-disabled',String(!allowed));
+    }
+    if(!allowed){
+      cs.classList.remove('is-open');
+      btn?.setAttribute('aria-expanded','false');
+      if(menu)menu.hidden=true;
+      if(hidden)hidden.value='';
+      cs.querySelectorAll('.us-cselect-opt').forEach((o,i)=>{
+        const sel=i===0;
+        o.classList.toggle('is-selected',sel);
+        o.setAttribute('aria-selected',String(sel));
+      });
+      if(labelEl)labelEl.textContent='Không thể chọn';
+    } else {
+      const curVal=hidden?.value||'';
+      const opts=[...cs.querySelectorAll('.us-cselect-opt')];
+      const match=opts.find(o=>o.dataset.value===curVal)||opts[0];
+      if(labelEl && match)labelEl.textContent=match.textContent;
+    }
+  };
+  const syncDistinctConcepts=()=>{
+    const c1=form.elements.concept?.value||'';
+    const c2=form.elements.concept2?.value||'';
+    [['concept',c2],['concept2',c1]].forEach(([keyName,otherVal])=>{
+      const cs=form.querySelector(`[data-cselect="${keyName}"]`);
+      if(!cs)return;
+      cs.querySelectorAll('.us-cselect-opt').forEach(o=>{
+        const v=o.dataset.value||'';
+        const dup=Boolean(v && otherVal && v===otherVal);
+        o.disabled=dup;
+        o.classList.toggle('is-taken',dup);
+      });
+    });
+  };
+  const syncConceptAvailability=()=>{
+    const pkgVal=form.elements.package?.value||'';
+    const count=CONCEPT_COUNTS[pkgVal]||0;
+    setConceptFieldState('concept',count>=1);
+    setConceptFieldState('concept2',count>=2);
+    syncDistinctConcepts();
   };
   const setCSelectValue=(keyName,val)=>{
     const cs=form.querySelector(`[data-cselect="${keyName}"]`);
@@ -280,6 +332,8 @@
       o.classList.toggle('is-selected',sel);
       o.setAttribute('aria-selected',String(sel));
     });
+    if(keyName==='package')syncConceptAvailability();
+    else if(keyName==='concept'||keyName==='concept2')syncDistinctConcepts();
   };
   const getCSelectLabel=keyName=>form.querySelector(`[data-cselect="${keyName}"] .us-cselect-val`)?.textContent||'';
   cselects.forEach(cs=>{
@@ -287,6 +341,7 @@
     const menu=cs.querySelector('.us-cselect-menu');
     const keyName=cs.dataset.cselect;
     btn?.addEventListener('click',()=>{
+      if(btn.disabled)return;
       closeAdviseDate();
       const willOpen=menu.hidden;
       closeAllCSelects(cs);
@@ -295,6 +350,7 @@
       btn.setAttribute('aria-expanded',String(willOpen));
     });
     cs.querySelectorAll('.us-cselect-opt').forEach(opt=>opt.addEventListener('click',()=>{
+      if(opt.disabled)return;
       setCSelectValue(keyName,opt.dataset.value||'');
       closeAllCSelects();
       summary.hidden=true;
@@ -319,10 +375,17 @@
   let toastTimer;
   const toast=message=>{let el=document.querySelector('.us-toast');if(!el){el=document.createElement('div');el.className='us-toast';el.setAttribute('role','status');document.body.append(el);}clearTimeout(toastTimer);el.hidden=false;el.textContent=message;toastTimer=setTimeout(()=>{el.hidden=true;},4500);};
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(values()));status.textContent='Đã lưu bản nháp tự động trên trình duyệt.';}catch{status.textContent='Bạn vẫn có thể tạo, sao chép và tải nội dung tư vấn.';}};
-  try{const draft=JSON.parse(localStorage.getItem(storageKey)||'null');if(draft&&typeof draft==='object'){keys.forEach(key=>{if(typeof draft[key]==='string'){if(key==='package'||key==='concept')setCSelectValue(key,draft[key]);else form.elements[key].value=draft[key];}});syncAdviseDateDisplay();status.textContent='Đã khôi phục bản nháp trên trình duyệt này.';}}
+  try{const draft=JSON.parse(localStorage.getItem(storageKey)||'null');if(draft&&typeof draft==='object'){keys.forEach(key=>{if(typeof draft[key]==='string'){if(key==='package'||key==='concept'||key==='concept2')setCSelectValue(key,draft[key]);else form.elements[key].value=draft[key];}});syncAdviseDateDisplay();status.textContent='Đã khôi phục bản nháp trên trình duyệt này.';}}
   catch{status.textContent='Không thể lưu bản nháp trên trình duyệt này. Bạn vẫn có thể tạo nội dung.';}
   const params=new URLSearchParams(location.search);
-  for(const [param,key] of [['goi','package'],['concept','concept']]){const value=params.get(param);if(value)setCSelectValue(key,value);}
+  const paramPkg=params.get('goi');
+  const paramConcept=params.get('concept');
+  if(paramPkg)setCSelectValue('package',paramPkg);
+  if(paramConcept){
+    if(!(CONCEPT_COUNTS[form.elements.package?.value||'']>=1))setCSelectValue('package','storytelling');
+    setCSelectValue('concept',paramConcept);
+  }
+  syncConceptAvailability();
   form.addEventListener('input',()=>{summary.hidden=true;for(const key of ['name','phone','email','classroom'])form.elements[key].setCustomValidity('');adviseDateDisplay?.setCustomValidity('');save();});
   form.addEventListener('submit',e=>{
     e.preventDefault();const data=values();
@@ -334,10 +397,16 @@
     if(adviseDateDisplay)adviseDateDisplay.setCustomValidity(dateError(data.date));
     if(!form.reportValidity())return;
     const date=data.date?data.date.split('-').reverse().join('/'):'Chưa chốt';
-    requestText.textContent=`YÊU CẦU TƯ VẤN KỶ YẾU — US STUDIO\n\nNgười liên hệ: ${data.name}\nĐiện thoại: ${data.phone}\nEmail: ${data.email}\nLớp / Trường: ${data.classroom}\nSố thành viên: ${data.size||'Chưa xác định'}\nNgày dự kiến: ${date}\nDịch vụ: ${getCSelectLabel('package')}\nChủ đề: ${getCSelectLabel('concept')}\nMong muốn thêm: ${data.message||'Cần tư vấn thêm.'}`;
+    const conceptSlots=CONCEPT_COUNTS[data.package]||0;
+    const conceptSummary=conceptSlots===2
+      ?`Concept 1: ${getCSelectLabel('concept')}\nConcept 2: ${getCSelectLabel('concept2')}`
+      :conceptSlots===1
+        ?`Concept 1: ${getCSelectLabel('concept')}`
+        :'Concept: Không áp dụng';
+    requestText.textContent=`YÊU CẦU TƯ VẤN KỶ YẾU — US STUDIO\n\nNgười liên hệ: ${data.name}\nĐiện thoại: ${data.phone}\nEmail: ${data.email}\nLớp / Trường: ${data.classroom}\nSố thành viên: ${data.size||'Chưa xác định'}\nNgày dự kiến: ${date}\nDịch vụ: ${getCSelectLabel('package')}\n${conceptSummary}\nMong muốn thêm: ${data.message||'Cần tư vấn thêm.'}`;
     save();summary.hidden=false;summary.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});toast('Đã tạo nội dung tư vấn!');
   });
   document.querySelector('#us-copy-request').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(requestText.textContent);toast('Đã sao chép nội dung.');}catch{const range=document.createRange();range.selectNodeContents(requestText);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);toast(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0?'Nội dung đã được chọn. Chạm giữ để sao chép hoặc chọn “Tải file .txt”.':'Nội dung đã được chọn. Nhấn Ctrl+C để sao chép.');}});
   document.querySelector('#us-download-request').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+requestText.textContent],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='US-Studio-tu-van-ky-yeu.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-  document.querySelector('#us-clear-draft').addEventListener('click',()=>{try{localStorage.removeItem(storageKey);}catch{}form.reset();dateField.value='';syncAdviseDateDisplay();setCSelectValue('package','');setCSelectValue('concept','');for(const key of ['name','phone','email','classroom'])form.elements[key].setCustomValidity('');adviseDateDisplay?.setCustomValidity('');summary.hidden=true;status.textContent='Đã xóa bản nháp trên trình duyệt này.';toast('Đã xóa bản nháp.');});
+  document.querySelector('#us-clear-draft').addEventListener('click',()=>{try{localStorage.removeItem(storageKey);}catch{}form.reset();dateField.value='';syncAdviseDateDisplay();setCSelectValue('concept2','');setCSelectValue('concept','');setCSelectValue('package','');for(const key of ['name','phone','email','classroom'])form.elements[key].setCustomValidity('');adviseDateDisplay?.setCustomValidity('');summary.hidden=true;status.textContent='Đã xóa bản nháp trên trình duyệt này.';toast('Đã xóa bản nháp.');});
 })();

@@ -7,13 +7,96 @@
   if (!Array.isArray(catalog)) return;
   const byId = new Map(catalog.map(service => [service.id, service]));
   const key = 'us-studio-collection-v1';
+  const legacyConceptsKey = 'us-studio-cart-concepts-v1';
+  const CONCEPT_LIMITS = { storytelling: 1, portrait: 2 };
   const money = amount => new Intl.NumberFormat('vi-VN', {style:'currency',currency:'VND',maximumFractionDigits:0}).format(amount);
-  const normalize = value => {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).filter(([id,qty]) => byId.has(id) && Number.isSafeInteger(qty) && qty >= byId.get(id).min && qty <= 99));
+  const cleanConceptList = (sid, list) => {
+    const limit = CONCEPT_LIMITS[sid] || 0;
+    if (!limit || !Array.isArray(list)) return [];
+    const seen = new Set();
+    const cleaned = [];
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const cid = String(item.id || '').trim();
+      const title = String(item.title || '').trim();
+      if (!cid || !title || seen.has(cid)) continue;
+      seen.add(cid);
+      cleaned.push({ id: cid, title });
+      if (cleaned.length >= limit) break;
+    }
+    return cleaned;
   };
-  let cart = {};
-  try { cart = normalize(JSON.parse(localStorage.getItem(key) || '{}')); } catch { /* Memory-only cart remains usable. */ }
+  const makeLineKey = (sid, concepts) => {
+    const cleaned = cleanConceptList(sid, concepts);
+    return cleaned.length ? `${sid}::${cleaned.map(c => c.id).slice().sort().join('+')}` : sid;
+  };
+  const normalizeCart = (raw, legacyConcepts = {}) => {
+    const items = [];
+    const byLine = new Map();
+    const pushItem = (id, qty, concepts) => {
+      if (!byId.has(id)) return;
+      const svc = byId.get(id);
+      const q = Number(qty);
+      if (!Number.isSafeInteger(q) || q < svc.min || q > 99) return;
+      const cleaned = cleanConceptList(id, concepts);
+      const lineKey = makeLineKey(id, cleaned);
+      if (byLine.has(lineKey)) {
+        const ex = byLine.get(lineKey);
+        ex.qty = Math.min(99, ex.qty + q);
+      } else {
+        const entry = { lineKey, id, qty: q, concepts: cleaned };
+        byLine.set(lineKey, entry);
+        items.push(entry);
+      }
+    };
+    if (Array.isArray(raw)) {
+      raw.forEach(entry => {
+        if (entry && typeof entry === 'object') pushItem(entry.id, entry.qty, entry.concepts);
+      });
+    } else if (raw && typeof raw === 'object') {
+      Object.entries(raw).forEach(([id, qty]) => {
+        pushItem(id, qty, legacyConcepts?.[id] || []);
+      });
+    }
+    return items;
+  };
+  let legacyConcepts = {};
+  try { legacyConcepts = JSON.parse(localStorage.getItem(legacyConceptsKey) || '{}') || {}; } catch {}
+  let cart = [];
+  try { cart = normalizeCart(JSON.parse(localStorage.getItem(key) || '[]'), legacyConcepts); } catch { /* Memory-only cart remains usable. */ }
+  const addOrMergeItem = (id, qty, concepts = []) => {
+    const svc = byId.get(id);
+    if (!svc) return 'invalid';
+    const cleaned = cleanConceptList(id, concepts);
+    const lineKey = makeLineKey(id, cleaned);
+    const existing = cart.find(item => item.lineKey === lineKey);
+    if (existing) {
+      existing.qty = Math.min(99, existing.qty + Math.max(1, Number(qty) || 1));
+      return 'merged';
+    }
+    cart.push({ lineKey, id, qty: Math.min(99, Math.max(svc.min, Number(qty) || svc.min)), concepts: cleaned });
+    return 'added';
+  };
+  const updateLineConcepts = (lineKey, nextChosen) => {
+    const idx = cart.findIndex(item => item.lineKey === lineKey);
+    if (idx === -1) return 'missing';
+    const row = cart[idx];
+    const cleaned = cleanConceptList(row.id, nextChosen);
+    const nextKey = makeLineKey(row.id, cleaned);
+    if (nextKey === lineKey) {
+      row.concepts = cleaned;
+      return 'same';
+    }
+    const existing = cart.find((item, i) => i !== idx && item.lineKey === nextKey);
+    if (existing) {
+      existing.qty = Math.min(99, existing.qty + row.qty);
+      cart.splice(idx, 1);
+      return 'merged';
+    }
+    row.concepts = cleaned;
+    row.lineKey = nextKey;
+    return 'updated';
+  };
   const announce = message => {
     let notice = document.getElementById('us-collection-notice');
     if (!notice) { notice = document.createElement('p'); notice.id='us-collection-notice'; notice.className='us-toast'; notice.setAttribute('role','status'); document.body.append(notice); }
@@ -21,14 +104,18 @@
     clearTimeout(announce.timer); announce.timer=setTimeout(()=>notice.hidden=true,5000);
   };
   const persist = () => {
-    try { localStorage.setItem(key,JSON.stringify(cart)); return true; }
+    try {
+      localStorage.setItem(key, JSON.stringify(cart.map(({ id, qty, concepts }) => ({ id, qty, concepts }))));
+      try { localStorage.removeItem(legacyConceptsKey); } catch {}
+      return true;
+    }
     catch { announce('Trình duyệt không cho lưu lựa chọn. Bộ sưu tập chỉ dùng được trên trang đang mở.'); return false; }
   };
   const floatingCart = document.getElementById('us-floating-cart');
   const floatingBadge = document.getElementById('us-floating-cart-badge');
   const syncCartBadge = (animate = false) => {
     if (!floatingCart || !floatingBadge) return;
-    const count = Object.keys(cart).length;
+    const count = cart.length;
     floatingBadge.hidden = count === 0;
     floatingBadge.textContent = count > 99 ? '99+' : String(count);
     floatingCart.setAttribute('aria-label', count ? `Giỏ hàng (${count} mặt hàng)` : 'Giỏ hàng');
@@ -165,10 +252,164 @@
     document.querySelectorAll('[data-service-category]').forEach(card=>{card.hidden=button.dataset.serviceFilter!=='all' && card.dataset.serviceCategory!==button.dataset.serviceFilter; if(!card.hidden)count++;});
     document.getElementById('us-service-count').textContent=`${count} dịch vụ`;
   }));
+  const cpDialog = document.getElementById('us-concept-picker-dialog');
+  const cpClose = document.getElementById('us-cp-close');
+  const cpCancel = document.getElementById('us-cp-cancel');
+  const cpConfirm = document.getElementById('us-cp-confirm');
+  const cpConfirmLabel = document.getElementById('us-cp-confirm-label');
+  const cpKicker = document.getElementById('us-cp-kicker');
+  const cpTitle = document.getElementById('us-cp-title');
+  const cpSub = document.getElementById('us-cp-sub');
+  const cpBody = document.getElementById('us-cp-body');
+  const cpCount = document.getElementById('us-cp-count');
+  const cpChips = document.getElementById('us-cp-chips');
+  let cpState = null;
+  const CHECK_SVG = '<svg class="us-arrow us-arrow--check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const RIGHT_SVG = '<svg class="us-arrow us-arrow--right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const renderConceptPickerState = () => {
+    if (!cpDialog || !cpState) return;
+    const { requiredCount, picked, service, mode } = cpState;
+    const pickedIds = new Set(picked.map(item => item.id));
+    cpDialog.querySelectorAll('[data-picker-concept]').forEach(card => {
+      const cid = card.dataset.pickerConcept;
+      const isPicked = pickedIds.has(cid);
+      card.classList.toggle('is-picked', isPicked);
+      const btn = card.querySelector('[data-pick-concept]');
+      if (btn) {
+        btn.classList.toggle('is-picked', isPicked);
+        btn.setAttribute('aria-pressed', String(isPicked));
+        btn.innerHTML = isPicked
+          ? `${CHECK_SVG}<span class="us-pick-btn-label">${requiredCount === 1 ? 'Đang chọn' : 'Đã chọn'}</span>`
+          : `<span class="us-pick-btn-label">Chọn concept</span>${RIGHT_SVG}`;
+      }
+    });
+    if (cpChips) {
+      cpChips.replaceChildren();
+      picked.forEach(item => {
+        const chip = document.createElement('span');
+        chip.className = 'us-cp-chip';
+        chip.append(document.createTextNode(item.title));
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.setAttribute('aria-label', `Bỏ chọn ${item.title}`);
+        rm.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+        rm.addEventListener('click', () => {
+          if (!cpState) return;
+          cpState.picked = cpState.picked.filter(x => x.id !== item.id);
+          renderConceptPickerState();
+        });
+        chip.append(rm);
+        cpChips.append(chip);
+      });
+    }
+    if (cpCount) {
+      cpCount.classList.remove('is-warn');
+      clearTimeout(cpCount._warnTimer);
+    }
+    if (requiredCount === 1) {
+      if (cpCount) cpCount.textContent = `Bấm “Chọn concept” trên 1 chủ đề cho ${service.name}`;
+      if (cpConfirm) cpConfirm.hidden = true;
+    } else {
+      if (cpCount) cpCount.textContent = `Đã chọn ${picked.length}/${requiredCount} concept`;
+      if (cpConfirm) {
+        cpConfirm.hidden = false;
+        cpConfirm.disabled = picked.length < requiredCount;
+      }
+      if (cpConfirmLabel) {
+        cpConfirmLabel.textContent = mode === 'edit'
+          ? `Lưu ${requiredCount} concept`
+          : `Xác nhận ${requiredCount} concept & Thêm vào giỏ`;
+      }
+    }
+  };
+  const closeConceptPicker = () => {
+    cpState = null;
+    if (cpDialog?.open) cpDialog.close();
+  };
+  const openConceptPicker = ({ service, requiredCount, mode = 'add', initial = [], onConfirm }) => {
+    if (!cpDialog || typeof cpDialog.showModal !== 'function') {
+      onConfirm(initial);
+      return;
+    }
+    cpState = {
+      service,
+      requiredCount,
+      mode,
+      picked: Array.isArray(initial) ? initial.slice(0, requiredCount).map(x => ({ ...x })) : [],
+      onConfirm,
+    };
+    if (cpKicker) cpKicker.textContent = `${String(service.name || 'US STUDIO').toUpperCase()} · CHỌN CONCEPT`;
+    if (cpTitle) {
+      cpTitle.replaceChildren();
+      cpTitle.append(document.createTextNode(`Chọn ${requiredCount} concept cho `));
+      const sp = document.createElement('span');
+      sp.textContent = service.name;
+      cpTitle.append(sp);
+    }
+    if (cpSub) {
+      cpSub.textContent = requiredCount === 1
+        ? `Gói ${service.name} bao gồm 1 concept tự chọn — bấm “Chọn concept” ở chủ đề bạn yêu thích.`
+        : `Gói ${service.name} bao gồm ${requiredCount} concept trang phục tự chọn — hãy chọn đủ ${requiredCount} chủ đề bạn yêu thích.`;
+    }
+    renderConceptPickerState();
+    if (cpBody) cpBody.scrollTop = 0;
+    cpDialog.showModal();
+  };
+  if (cpDialog) {
+    cpDialog.querySelectorAll('[data-pick-concept]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!cpState) return;
+        const cid = btn.dataset.pickConcept;
+        const title = btn.dataset.pickTitle || cid;
+        const { requiredCount } = cpState;
+        if (cpCount) {
+      cpCount.classList.remove('is-warn');
+      clearTimeout(cpCount._warnTimer);
+    }
+    if (requiredCount === 1) {
+          const cb = cpState.onConfirm;
+          closeConceptPicker();
+          cb([{ id: cid, title }]);
+          return;
+        }
+        const exists = cpState.picked.some(x => x.id === cid);
+        if (exists) {
+          cpState.picked = cpState.picked.filter(x => x.id !== cid);
+        } else if (cpState.picked.length >= requiredCount) {
+          if (cpCount) {
+            cpCount.textContent = `Đã đủ ${requiredCount}/${requiredCount} concept — bỏ chọn 1 chủ đề nếu muốn đổi`;
+            cpCount.classList.add('is-warn');
+            clearTimeout(cpCount._warnTimer);
+            cpCount._warnTimer = setTimeout(() => {
+              cpCount.classList.remove('is-warn');
+              if (cpState) cpCount.textContent = `Đã chọn ${cpState.picked.length}/${cpState.requiredCount} concept`;
+            }, 3200);
+          }
+          return;
+        } else {
+          cpState.picked.push({ id: cid, title });
+        }
+        renderConceptPickerState();
+      });
+    });
+    cpClose?.addEventListener('click', closeConceptPicker);
+    cpCancel?.addEventListener('click', closeConceptPicker);
+    cpDialog.addEventListener('click', e => { if (e.target === cpDialog) closeConceptPicker(); });
+    cpDialog.addEventListener('close', () => { cpState = null; });
+    cpConfirm?.addEventListener('click', () => {
+      if (!cpState || cpState.picked.length < cpState.requiredCount) return;
+      const chosen = cpState.picked.slice();
+      const cb = cpState.onConfirm;
+      closeConceptPicker();
+      cb(chosen);
+    });
+  }
+
   document.querySelectorAll('[data-add-service]').forEach(button=>button.addEventListener('click',()=>{
     if (button === detailAdd && detailDockForm?.hidden) return;
     const service = byId.get(button.dataset.addService); if (!service) return;
     const qtyInput = button.dataset.qtyInput ? document.getElementById(button.dataset.qtyInput) : null;
+    let addQty = 1;
     if (qtyInput) {
       const qty = Number(qtyInput.value);
       if (!Number.isInteger(qty) || qty < service.min || qty > 99) {
@@ -176,27 +417,46 @@
         announce(`Chọn từ ${service.min} đến 99 ${service.unit}.`);
         return;
       }
-      cart[service.id] = Math.min(99, cart[service.id] ? cart[service.id] + qty : qty);
+      addQty = qty;
     } else {
-      cart[service.id] = Math.min(99, cart[service.id] ? cart[service.id] + 1 : service.min);
+      addQty = service.min;
     }
-    const saved = persist();
-    syncCartBadge(true);
-    if (saved && button === detailAdd && detailDockForm && detailLoading && detailConfirmation) {
-      detailDockForm.hidden = true;
-      detailLoading.textContent = 'Đang thêm vào giỏ hàng…';
-      setTimeout(() => {
-        detailLoading.textContent = '';
-        detailConfirmation.hidden = false;
-        if (document.activeElement === document.body || document.activeElement === button) {
-          detailConfirmation.focus({preventScroll: true});
-        }
-      }, 600);
+    const commitAdd = chosenConcepts => {
+      const outcome = addOrMergeItem(service.id, addQty, chosenConcepts || []);
+      const saved = persist();
+      syncCartBadge(true);
+      if (chosenConcepts && chosenConcepts.length && outcome === 'added') {
+        const names = chosenConcepts.map(c => c.title).join(' · ');
+        announce(`Đã thêm ${service.name} (${names}) vào giỏ hàng!`);
+      }
+      if (saved && button === detailAdd && detailDockForm && detailLoading && detailConfirmation) {
+        detailDockForm.hidden = true;
+        detailLoading.textContent = 'Đang thêm vào giỏ hàng…';
+        setTimeout(() => {
+          detailLoading.textContent = '';
+          detailConfirmation.hidden = false;
+          if (document.activeElement === document.body || document.activeElement === button) {
+            detailConfirmation.focus({preventScroll: true});
+          }
+        }, 600);
+      }
+    };
+    const needed = CONCEPT_LIMITS[service.id] || 0;
+    if (needed > 0 && cpDialog) {
+      openConceptPicker({
+        service,
+        requiredCount: needed,
+        mode: 'add',
+        initial: [],
+        onConfirm: commitAdd,
+      });
+      return;
     }
+    commitAdd(null);
   }));
   window.addEventListener('storage',event=>{
     if(event.key!==key && event.key!==null)return;
-    try{cart=normalize(JSON.parse(event.newValue||'{}'));syncCartBadge(false);}catch{}
+    try{cart=normalizeCart(JSON.parse(event.newValue||'[]'));syncCartBadge(false);}catch{}
   });
   const ORDERS_KEY='us-studio-orders-v1';
   const serviceIcons={
@@ -248,7 +508,7 @@
     const reorderOrder=ord=>{
       (ord.items||[]).forEach(it=>{
         const svc=byId.get(it.id);if(!svc)return;
-        cart[it.id]=Math.min(99,Math.max(svc.min,(cart[it.id]||0)+Number(it.qty||svc.min)));
+        addOrMergeItem(it.id, Number(it.qty||svc.min), Array.isArray(it.concepts)?it.concepts:[]);
       });
       persist();syncCartBadge(false);
       location.href='/payment/';
@@ -267,6 +527,9 @@
       const link=mk('a','',it.name);link.href=`/services/${it.id}/`;
       const title=mk('strong');title.append(link);
       info.append(title,mk('small','',`${it.qty} ${it.unit} × ${money(it.price)}`));
+      if(Array.isArray(it.concepts) && it.concepts.length){
+        info.append(mk('small','us-order-item-concepts',`Concept: ${it.concepts.map(c=>c.title).join(' · ')}`));
+      }
       row.append(thumb,info,mk('strong','us-order-item-total',money(it.subtotal)));
       return row;
     };
@@ -312,7 +575,9 @@
         const head=mk('div','us-order-head');
         const idWrap=mk('div','us-order-id-wrap');
         idWrap.append(mk('span','us-order-code',`#${ord.orderId||'US-ORDER'}`),mk('span','us-order-time',formatOrderTime(ord.createdAt)));
-        head.append(idWrap,mk('span','us-order-status','✓ Đã thanh toán'));
+        const statusBadge=mk('span','us-order-status');
+        statusBadge.innerHTML='<svg class="us-arrow us-arrow--check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đã thanh toán</span>';
+        head.append(idWrap,statusBadge);
 
         const compact=mk('div','us-order-compact');
         const thumbsStack=mk('div','us-order-thumbs-stack');
@@ -746,7 +1011,7 @@
     'next-chapter':'/images/services/icons/next-chapter.jpg',
   };
   const syncSubmitState=()=>{
-    const hasItems=Object.keys(cart).length>0;
+    const hasItems=cart.length>0;
     const hasMethod=Boolean(selectedPayKey);
     if(submitBtn){
       submitBtn.hidden=!hasMethod;
@@ -804,10 +1069,10 @@
   const clearCancelBtn=document.getElementById('us-cart-clear-cancel');
   const clearConfirmBtn=document.getElementById('us-cart-clear-confirm');
   const doClearCart=()=>{
-    cart={};persist();syncCartBadge(false);render();announce('Đã xóa tất cả dịch vụ khỏi giỏ hàng.');
+    cart=[];persist();syncCartBadge(false);render();announce('Đã xóa tất cả dịch vụ khỏi giỏ hàng.');
   };
   clearBtn?.addEventListener('click',()=>{
-    if(!Object.keys(cart).length)return;
+    if(!cart.length)return;
     if(clearDialog && typeof clearDialog.showModal==='function'){
       clearDialog.showModal();
     } else if(window.confirm('Bạn có chắc chắn muốn xóa tất cả dịch vụ trong giỏ hàng?')){
@@ -822,9 +1087,10 @@
   const create=(tag,className,text)=>{const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;};
   const render=()=>{
     container.replaceChildren(); let total=0;
-    const entries=Object.entries(cart);
-    for(const [id,qty] of entries){
-      const service=byId.get(id); total+=service.price*qty;
+    for(const item of cart){
+      const {lineKey,id,qty}=item;
+      const service=byId.get(id); if(!service)continue;
+      total+=service.price*qty;
       const row=create('article','us-cart-item');
 
       const thumb=create('a','us-cart-thumb');
@@ -846,6 +1112,39 @@
       titleLink.href=`/services/${service.id}/`;
       title.append(titleLink);
       info.append(title,create('p','',`${money(service.price)} / ${service.unit}${service.limit ? ` · ${service.limit}` : ''}`));
+      const neededConcepts=CONCEPT_LIMITS[service.id]||0;
+      if(neededConcepts>0){
+        const chosen=item.concepts||[];
+        const conceptRow=create('div','us-cart-concepts');
+        if(chosen.length>=neededConcepts){
+          chosen.forEach((c,idx)=>{
+            const prefix=neededConcepts>1?`Concept ${idx+1}: `:'Concept: ';
+            conceptRow.append(create('span','us-cart-concept-tag',`${prefix}${c.title}`));
+          });
+        } else {
+          conceptRow.append(create('span','us-cart-concept-tag is-missing',`Chưa chọn đủ ${neededConcepts} concept`));
+        }
+        const editBtn=create('button','us-cart-concept-edit',chosen.length>=neededConcepts?'Đổi concept':'Chọn concept');
+        editBtn.type='button';
+        editBtn.addEventListener('click',()=>{
+          openConceptPicker({
+            service,
+            requiredCount:neededConcepts,
+            mode:'edit',
+            initial:chosen,
+            onConfirm:nextChosen=>{
+              const res=updateLineConcepts(lineKey,nextChosen);
+              persist();syncCartBadge(false);render();
+              const names=nextChosen.map(c=>c.title).join(' · ');
+              announce(res==='merged'
+                ?`Đã gộp vào mục ${service.name} (${names}) trong giỏ hàng.`
+                :`Đã cập nhật concept cho ${service.name}: ${names}.`);
+            },
+          });
+        });
+        conceptRow.append(editBtn);
+        info.append(conceptRow);
+      }
 
       const stepper=create('div','us-cart-stepper');
       stepper.setAttribute('role','group');
@@ -854,11 +1153,13 @@
       const input=create('input',''); input.type='number';input.min=String(service.min);input.max='99';input.step='1';input.value=String(qty);input.required=true;input.setAttribute('aria-label',`Số ${service.unit} — ${service.name}`);
       const inc=create('button','us-cart-step-btn','+'); inc.type='button'; inc.setAttribute('aria-label',`Tăng số ${service.unit}`);
       const updateQty=next=>{
-        if(!Number.isInteger(next)||next<service.min||next>99){input.value=String(cart[id]);announce(`Chọn từ ${service.min} đến 99 ${service.unit}.`);return;}
-        cart[id]=next;persist();render();
+        const target=cart.find(x=>x.lineKey===lineKey);
+        if(!target)return;
+        if(!Number.isInteger(next)||next<service.min||next>99){input.value=String(target.qty);announce(`Chọn từ ${service.min} đến 99 ${service.unit}.`);return;}
+        target.qty=next;persist();render();
       };
-      dec.addEventListener('click',()=>updateQty(Math.max(service.min,cart[id]-1)));
-      inc.addEventListener('click',()=>updateQty(Math.min(99,cart[id]+1)));
+      dec.addEventListener('click',()=>updateQty(Math.max(service.min,item.qty-1)));
+      inc.addEventListener('click',()=>updateQty(Math.min(99,item.qty+1)));
       input.addEventListener('change',()=>updateQty(Number(input.value)));
       stepper.append(dec,input,inc);
 
@@ -869,12 +1170,16 @@
       remove.setAttribute('aria-label',`Xóa ${service.name}`);
       remove.title=`Xóa ${service.name}`;
       remove.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-      remove.addEventListener('click',()=>{delete cart[id];persist();syncCartBadge(false);render();announce(`Đã xóa ${service.name} khỏi giỏ hàng.`);});
+      remove.addEventListener('click',()=>{
+        cart=cart.filter(x=>x.lineKey!==lineKey);
+        persist();syncCartBadge(false);render();
+        announce(`Đã xóa ${service.name} khỏi giỏ hàng.`);
+      });
 
       row.append(thumb,info,stepper,lineTotal,remove);
       container.append(row);
     }
-    const count=entries.length;
+    const count=cart.length;
     document.getElementById('us-cart-empty').hidden=count>0;
     if(clearBtn)clearBtn.hidden=count===0;
     if(countText)countText.textContent=count?`Bạn đang có ${count} dịch vụ trong giỏ hàng`:'Chưa có dịch vụ nào được chọn';
@@ -1058,7 +1363,7 @@
       amount:order.amount||'0 ₫',
       items:order.items||[],
     });
-    cart={};
+    cart=[];
     persist();
     syncCartBadge(false);
     render();
@@ -1172,7 +1477,28 @@
     momoPhoneInput?.setCustomValidity('');
   });
   form.addEventListener('submit',event=>{
-    event.preventDefault();if(!Object.keys(cart).length || !selectedPayKey)return;
+    event.preventDefault();if(!cart.length || !selectedPayKey)return;
+    for(const item of cart){
+      const needed=CONCEPT_LIMITS[item.id]||0;
+      if(needed>0 && (item.concepts?.length||0)<needed){
+        const svc=byId.get(item.id);
+        if(svc){
+          announce(`Vui lòng chọn đủ ${needed} concept cho ${svc.name} trước khi thanh toán.`);
+          openConceptPicker({
+            service:svc,
+            requiredCount:needed,
+            mode:'edit',
+            initial:item.concepts||[],
+            onConfirm:nextChosen=>{
+              updateLineConcepts(item.lineKey,nextChosen);
+              persist();syncCartBadge(false);render();
+              announce(`Đã chọn concept cho ${svc.name}: ${nextChosen.map(c=>c.title).join(' · ')}.`);
+            },
+          });
+          return;
+        }
+      }
+    }
     const vnPhoneRe=/^(?:0\d{9}|\+84\d{9})$/;
     if(selectedPayKey==='bank' && bankSearchInput){
       if(!bankValueInput?.value){
@@ -1217,9 +1543,9 @@
     else if(selectedPayKey==='paypal') extra=` · ${paypalEmailInput?.value.trim()||''}`;
     const orderId=`US-${Math.floor(100000+Math.random()*900000)}`;
     const topic=`usstudio-pay-${orderId.replace(/[^a-zA-Z0-9]/g,'')}-${Math.random().toString(36).slice(2,8)}`;
-    const orderItems=Object.entries(cart).map(([id,qty])=>{
+    const orderItems=cart.map(({id,qty,concepts})=>{
       const svc=byId.get(id);
-      return {id,name:svc.name,qty,unit:svc.unit,price:svc.price,subtotal:svc.price*qty,thumb:serviceIcons[id]||''};
+      return {id,name:svc.name,qty,unit:svc.unit,price:svc.price,subtotal:svc.price*qty,thumb:serviceIcons[id]||'',concepts:(concepts||[]).slice()};
     });
     const orderData={
       orderId,
@@ -1270,7 +1596,7 @@
       return;
     }
     if(event.key!==key && event.key!==null)return;
-    try{cart=normalize(JSON.parse(event.newValue||'{}'));syncCartBadge(false);render();}catch{}
+    try{cart=normalizeCart(JSON.parse(event.newValue||'[]'));syncCartBadge(false);render();}catch{}
   });
   render();
 })();
