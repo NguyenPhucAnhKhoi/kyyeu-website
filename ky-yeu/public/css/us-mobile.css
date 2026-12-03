@@ -300,11 +300,40 @@
   .us-site:has(.us-detail-dock) .us-floating-cart-area { bottom: calc(118px + env(safe-area-inset-bottom)); }
   .us-site:has(.us-detail-dock) .us-toast { bottom: calc(122px + env(safe-area-inset-bottom)); }
   .us-site:has(.us-detail-dock) .us-site-footer { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+
+  /* Keep card/modal headings & eyebrows proportional inside padded shells on mobile */
+  .us-site .us-home .us-cp-head h2 { font-size: clamp(19px, 5.2vw, 24px); line-height: 1.25; letter-spacing: -.4px; }
+  .us-site .us-home .us-cd-heading { font-size: clamp(21px, 5.6vw, 26px); line-height: 1.26; letter-spacing: -.5px; }
+  .us-site .us-home .us-cart-header h2,
+  .us-site .us-home .us-orders-top h2,
+  .us-site .us-home .us-contact-intro h2,
+  .us-site .us-home .us-concept-custom-copy h2 { font-size: clamp(24px, 6.2vw, 30px); line-height: 1.2; letter-spacing: -.7px; }
+  .us-site .us-home .us-cp-head-copy .us-eyebrow,
+  .us-site .us-home .us-cd-section .us-eyebrow,
+  .us-site .us-home .us-concept-detail-cta-copy .us-eyebrow,
+  .us-site .us-home .us-contact-intro .us-eyebrow,
+  .us-site .us-home .us-orders-top .us-eyebrow {
+    font-size: .74rem;
+    letter-spacing: 1.4px;
+    margin-bottom: 6px !important;
+  }
 }
 
 @keyframes us-ticker-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@media (max-width: 400px) {
+  .us-site .us-detail-dock { padding: 10px; }
+  .us-site .us-detail-dock-controls { gap: 8px; }
+  .us-site .us-stepper-btn { width: 30px; height: 36px; }
+  .us-site .us-detail-stepper input { width: 32px; height: 36px; }
+  .us-site .us-home .us-detail-dock .us-detail-dock-btn {
+    padding: 6px 8px 6px 12px;
+    font-size: .85rem;
+    gap: 6px;
+  }
 }
 
 @media (max-width: 360px) {
